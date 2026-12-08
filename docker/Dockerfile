@@ -14,7 +14,7 @@ RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip \
+RUN pip install --no-cache-dir --upgrade pip "setuptools>=82.0.0" "wheel>=0.46.2" \
     && pip install --no-cache-dir -r requirements.txt
 
 # ---- Stage 2: Runtime ----
@@ -26,11 +26,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Runtime shared libs (libgomp1 for XGBoost/LightGBM, curl for HEALTHCHECK)
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Apply OS security patches and install runtime shared libs (libgomp1 for XGBoost/LightGBM, curl for HEALTHCHECK)
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && apt-get install -y --no-install-recommends \
     libgomp1 \
     curl \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && /usr/local/bin/pip install --no-cache-dir --upgrade pip "setuptools>=82.0.0" "wheel>=0.46.2"
 
 # Create non-root user
 RUN groupadd --gid 10001 appgroup \
