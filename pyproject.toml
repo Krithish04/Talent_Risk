@@ -27,9 +27,19 @@ dependencies = [
     "pytest>=7.3.0",
     "requests>=2.31.0",
     "pyarrow>=12.0.0",
-    "httpx>=0.24.0"
+    "httpx>=0.24.0",
+    "prometheus-client>=0.20.0"
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = "test_*.py"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = [".git", ".venv", "venv", "__pycache__", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

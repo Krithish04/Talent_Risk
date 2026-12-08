@@ -4,14 +4,16 @@ Exposes RESTful endpoints for single/batch predictions, talent matrix evaluation
 """
 
 import logging
+import time
 import pandas as pd
 from pathlib import Path
 from contextlib import asynccontextmanager
 from typing import Dict, Any, Optional
-from fastapi import FastAPI, HTTPException, Query, status
+from fastapi import FastAPI, HTTPException, Query, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 
 from src.serving.schemas import (
     EmployeeProfileRequest,
@@ -127,6 +129,36 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+# Prometheus Metrics
+HTTP_REQUESTS_TOTAL = Counter(
+    "talent_api_http_requests_total",
+    "Total HTTP requests processed by the Talent Risk API",
+    ["method", "path", "status_code"],
+)
+HTTP_REQUEST_DURATION_SECONDS = Histogram(
+    "talent_api_http_request_duration_seconds",
+    "HTTP request latency in seconds",
+    ["method", "path"],
+)
+PREDICTIONS_TOTAL = Counter(
+    "talent_predictions_total",
+    "Total employee talent predictions by 2x2 matrix quadrant",
+    ["quadrant", "mode"],
+)
+
+
+@app.middleware("http")
+async def prometheus_metrics_middleware(request: Request, call_next):
+    """Record HTTP request count and latency for Prometheus."""
+    start = time.perf_counter()
+    response = await call_next(request)
+    duration = time.perf_counter() - start
+    path = request.url.path
+    if path != "/metrics":
+        HTTP_REQUESTS_TOTAL.labels(request.method, path, str(response.status_code)).inc()
+        HTTP_REQUEST_DURATION_SECONDS.labels(request.method, path).observe(duration)
+    return response
+
 # Mount static files if present
 if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
@@ -159,6 +191,27 @@ def health_check() -> Dict[str, Any]:
         "promotion_model_loaded": predictor_engine.promotion_model is not None,
         "explainers_loaded": predictor_engine.attrition_explainer is not None
     }
+
+
+@app.get("/ready", tags=["System"])
+def readiness_check() -> Dict[str, str]:
+    """Kubernetes-style readiness probe verifying both models are ready to serve traffic."""
+    if (
+        predictor_engine is None
+        or predictor_engine.attrition_model is None
+        or predictor_engine.promotion_model is None
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Models not ready.",
+        )
+    return {"status": "READY"}
+
+
+@app.get("/metrics", tags=["System"], include_in_schema=False)
+def prometheus_metrics() -> Response:
+    """Expose Prometheus metrics in OpenMetrics/text format."""
+    return Response(content=generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 
 @app.get("/api/employee/{identifier}", tags=["Employee"])
@@ -268,6 +321,7 @@ def predict_single_employee(profile: EmployeeProfileRequest) -> TalentScoreRespo
         res = predictor_engine.predict_single(profile)
         res.employee_number = emp_num
         res.is_new_record = is_new
+        PREDICTIONS_TOTAL.labels(quadrant=res.quadrant, mode="single").inc()
         return res
     except Exception as e:
         logger.error("Single prediction failure: %s", str(e))
@@ -283,6 +337,8 @@ def predict_batch_employees(batch: BatchEmployeeProfileRequest) -> BatchTalentSc
         for profile in batch.employees:
             persist_new_employee_to_dataset(profile)
         predictions = predictor_engine.predict_batch(batch.employees)
+        for pred in predictions:
+            PREDICTIONS_TOTAL.labels(quadrant=pred.quadrant, mode="batch").inc()
         return BatchTalentScoreResponse(
             total_processed=len(predictions),
             predictions=predictions

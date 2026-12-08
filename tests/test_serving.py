@@ -59,3 +59,14 @@ def test_fairness_report_endpoint():
     data = response.json()
     assert "disparate_impact_threshold" in data
     assert data["disparate_impact_threshold"] == 0.80
+
+
+def test_readiness_and_metrics_endpoints():
+    ready_resp = client.get("/ready")
+    assert ready_resp.status_code == 200
+    assert ready_resp.json()["status"] == "READY"
+
+    metrics_resp = client.get("/metrics")
+    assert metrics_resp.status_code == 200
+    assert "talent_api_http_requests_total" in metrics_resp.text
+    assert "talent_predictions_total" in metrics_resp.text
