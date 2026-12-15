@@ -22,9 +22,10 @@ logger = logging.getLogger(__name__)
 FEATURE_STORE_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "processed"
 MODEL_ARTIFACTS_DIR = Path(__file__).resolve().parent.parent.parent / "src" / "features"
 
-CATEGORICAL_FEATURES = ["department", "gender"]
+# Protected attributes (gender, age) are intentionally excluded from predictive features
+# and retained solely for controlled fairness & bias auditing.
+CATEGORICAL_FEATURES = ["department"]
 NUMERICAL_FEATURES = [
-    "age",
     "education_level",
     "tenure_years",
     "years_since_promotion",
@@ -38,7 +39,7 @@ NUMERICAL_FEATURES = [
     "stock_option_level"
 ]
 
-FEATURE_SET_VERSION = "v1.0.0"
+FEATURE_SET_VERSION = "v2.0.0"
 
 
 class FeatureEngineer(BaseEstimator, TransformerMixin):
@@ -72,6 +73,9 @@ class FeatureEngineer(BaseEstimator, TransformerMixin):
 ENGINEERED_NUMERICAL = NUMERICAL_FEATURES + ["income_per_tenure", "promotion_stagnation_index", "flight_risk_signal"]
 
 
+DEPARTMENT_CATEGORIES = ["Finance", "Human Resources", "Operations", "R&D", "Sales", "Technology"]
+
+
 def create_feature_pipeline() -> Pipeline:
     """Constructs the full feature preprocessing and scaling sklearn Pipeline."""
 
@@ -82,7 +86,7 @@ def create_feature_pipeline() -> Pipeline:
 
     cat_transformer = Pipeline(steps=[
         ("imputer", SimpleImputer(strategy="most_frequent")),
-        ("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=False))
+        ("onehot", OneHotEncoder(categories=[DEPARTMENT_CATEGORIES], handle_unknown="ignore", sparse_output=False))
     ])
 
     preprocessor = ColumnTransformer(

@@ -37,3 +37,10 @@ def test_feature_store_serving_transformation():
 
     assert X_serving.shape[0] == 5
     assert X_serving.shape[1] == len(fs.feature_names)
+
+    # Clean up temporary test artifact
+    from pathlib import Path
+    from src.features.pipeline import MODEL_ARTIFACTS_DIR
+    test_artifact = Path(MODEL_ARTIFACTS_DIR) / "feature_pipeline_test_v1.joblib"
+    if test_artifact.exists():
+        test_artifact.unlink()

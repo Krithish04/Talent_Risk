@@ -12,7 +12,15 @@ from pathlib import Path
 from typing import Dict, Any, Tuple
 
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import roc_auc_score, average_precision_score, precision_score, recall_score, f1_score
+from sklearn.metrics import (
+    roc_auc_score,
+    average_precision_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    brier_score_loss,
+    confusion_matrix,
+)
 from sklearn.model_selection import train_test_split
 
 from src.features.store import FeatureStore, DATA_DIR
@@ -21,7 +29,7 @@ logger = logging.getLogger(__name__)
 MODEL_DIR = Path(__file__).resolve().parent.parent.parent / "src" / "models" / "saved_models"
 
 
-def evaluate_classification(y_true: np.ndarray, y_pred_proba: np.ndarray, threshold: float = 0.5) -> Dict[str, float]:
+def evaluate_classification(y_true: np.ndarray, y_pred_proba: np.ndarray, threshold: float = 0.5) -> Dict[str, Any]:
     """Computes comprehensive classification metrics suited for imbalanced targets."""
     y_pred = (y_pred_proba >= threshold).astype(int)
 
@@ -30,13 +38,17 @@ def evaluate_classification(y_true: np.ndarray, y_pred_proba: np.ndarray, thresh
     prec = precision_score(y_true, y_pred, zero_division=0)
     rec = recall_score(y_true, y_pred, zero_division=0)
     f1 = f1_score(y_true, y_pred, zero_division=0)
+    brier = brier_score_loss(y_true, y_pred_proba)
+    tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()
 
     return {
         "roc_auc": round(float(roc_auc), 4),
         "pr_auc": round(float(pr_auc), 4),
         "precision": round(float(prec), 4),
         "recall": round(float(rec), 4),
-        "f1_score": round(float(f1), 4)
+        "f1_score": round(float(f1), 4),
+        "brier_score": round(float(brier), 4),
+        "confusion_matrix": {"tn": int(tn), "fp": int(fp), "fn": int(fn), "tp": int(tp)},
     }
 
 

@@ -12,6 +12,7 @@ from typing import Dict, Any, List
 
 from src.features.store import FeatureStore
 from src.models.matrix import TalentMatrixEngine
+from src.explainability.shap_explainer import ModelExplainer
 from src.serving.schemas import EmployeeProfileRequest, TalentScoreResponse, ShapDriver
 
 logger = logging.getLogger(__name__)
@@ -29,6 +30,8 @@ class TalentPredictorEngine:
         self.attrition_explainer = None
         self.promotion_explainer = None
         self.feature_names = None
+        self.attrition_meta: Dict[str, Any] = {}
+        self.promotion_meta: Dict[str, Any] = {}
         self._load_artifacts()
 
     def _load_artifacts(self):
@@ -40,17 +43,29 @@ class TalentPredictorEngine:
             self.attrition_model = attr_artifact["model"]
             self.promotion_model = promo_artifact["model"]
             self.feature_names = attr_artifact["feature_names"]
+            self.attrition_meta = {
+                k: v for k, v in attr_artifact.items() if k not in ("model", "base_model")
+            }
+            self.promotion_meta = {
+                k: v for k, v in promo_artifact.items() if k not in ("model", "base_model")
+            }
 
-            # Load explainers if available
+            # Load explainers if available; fall back to native XGBoost TreeSHAP on base_model
             attr_exp_path = SAVED_MODELS_DIR / "attrition_shap_explainer.joblib"
             promo_exp_path = SAVED_MODELS_DIR / "promotion_shap_explainer.joblib"
 
-            if attr_exp_path.exists():
-                self.attrition_explainer = joblib.load(attr_exp_path)
-            if promo_exp_path.exists():
-                self.promotion_explainer = joblib.load(promo_exp_path)
-
-            logger.info("Successfully loaded dual prediction models and explainers.")
+            try:
+                if attr_exp_path.exists():
+                    self.attrition_explainer = joblib.load(attr_exp_path)
+                if promo_exp_path.exists():
+                    self.promotion_explainer = joblib.load(promo_exp_path)
+                logger.info("Successfully loaded dual prediction models and explainers.")
+            except Exception as exp_err:
+                logger.warning("Serialized SHAP explainers unavailable (%s); initializing native fallback.", str(exp_err))
+                if "base_model" in attr_artifact:
+                    self.attrition_explainer = ModelExplainer(attr_artifact["base_model"], self.feature_names)
+                if "base_model" in promo_artifact:
+                    self.promotion_explainer = ModelExplainer(promo_artifact["base_model"], self.feature_names)
         except Exception as e:
             logger.error("Error loading model artifacts: %s", str(e))
 

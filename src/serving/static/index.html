@@ -3,1021 +3,1736 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Talent Risk Scoring System - HR Executive Dashboard</title>
+  <title>Talent Risk Scoring System | Enterprise Workforce Analytics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-slate: #0b0f19;
-      --card-bg: rgba(30, 41, 59, 0.65);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --text-heading: #f8fafc;
-      --text-body: #cbd5e1;
-      --text-muted: #64748b;
-      --indigo: #6366f1;
-      --emerald: #10b981;
-      --rose: #f43f5e;
-      --amber: #f59e0b;
-      --cyan: #06b6d4;
-      --purple: #a855f7;
-      --radius: 16px;
-      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --navy: #172B4D;
+      --navy-hover: #0F1E36;
+      --slate: #64748B;
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+      --bg: #F5F7FA;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --warning: #B45309;
+      --warning-bg: #FEF3C7;
+      --critical: #B91C1C;
+      --critical-bg: #FEE2E2;
+      --info: #1D4ED8;
+      --info-bg: #DBEAFE;
+      --radius: 6px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--bg-slate);
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 85% 85%, rgba(244, 63, 94, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
-      color: var(--text-body);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Login View */
+    .login-shell {
       min-height: 100vh;
-      padding: 2rem;
-    }
-
-    .container {
-      max-width: 1440px;
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 2rem;
-      padding-bottom: 1.2rem;
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .logo-container {
-      width: 52px;
-      height: 52px;
-      background: linear-gradient(135deg, var(--indigo), var(--cyan));
-      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
-      font-weight: 800;
-      color: white;
-      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+      padding: 24px;
     }
-
-    .brand-title h1 {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--text-heading);
-      letter-spacing: -0.5px;
-    }
-
-    .brand-title p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .nav-tabs {
-      display: flex;
-      background: rgba(15, 23, 42, 0.6);
-      padding: 0.3rem;
-      border-radius: 12px;
-      border: 1px solid var(--card-border);
-      gap: 0.2rem;
-    }
-
-    .nav-tab {
-      padding: 0.59rem 1.4rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text-muted);
-      transition: var(--transition);
-    }
-
-    .nav-tab.active {
-      background: var(--indigo);
-      color: white;
-      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
-    }
-
-    /* Layout */
-    .app-layout {
-      display: grid;
-      grid-template-columns: minmax(380px, 480px) 1fr;
-      gap: 2rem;
-    }
-
-    @media (max-width: 1100px) {
-      .app-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--card-border);
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.8rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      box-shadow: var(--shadow-sm);
+      padding: 32px;
     }
+    .login-brand {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .login-brand h1 { font-size: 18px; font-weight: 700; color: var(--navy); }
+    .login-brand p { font-size: 13px; color: var(--slate); margin-top: 4px; }
 
-    .card-header {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text-heading);
-      margin-bottom: 1.2rem;
+    /* App Shell */
+    .app-shell { display: none; min-height: 100vh; }
+    .app-shell.visible { display: flex; }
+
+    .sidebar {
+      width: 248px;
+      background: var(--navy);
+      color: #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .sidebar-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .sidebar-header .title { font-size: 15px; font-weight: 700; color: #FFFFFF; }
+    .sidebar-header .subtitle { font-size: 12px; color: #94A3B8; margin-top: 2px; }
+
+    .nav-list { padding: 12px 10px; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .nav-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Form Styling */
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .form-group.span-2 {
-      grid-column: span 2;
-    }
-
-    label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    input, select {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--card-border);
-      color: var(--text-heading);
-      padding: 0.65rem 0.85rem;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      outline: none;
-      transition: var(--transition);
+      gap: 10px;
       width: 100%;
-      min-width: 0;
-      box-sizing: border-box;
-    }
-
-    input:focus, select:focus {
-      border-color: var(--indigo);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
-    }
-
-    .btn-submit {
-      width: 100%;
-      background: linear-gradient(135deg, var(--indigo), #4338ca);
-      color: white;
-      border: none;
-      padding: 0.9rem;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 1.2rem;
-      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
-      transition: var(--transition);
-    }
-
-    .btn-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 15px 35px rgba(99, 102, 241, 0.5);
-    }
-
-    /* Right Section Components */
-    .right-column {
-      display: flex;
-      flex-direction: column;
-      gap: 1.8rem;
-    }
-
-    /* Metric Cards */
-    .metrics-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.2rem;
-    }
-
-    .metric-card {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .metric-title {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .metric-val {
-      font-size: 1.8rem;
-      font-weight: 800;
-    }
-
-    .progress-bar-bg {
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* 2x2 Matrix Visualizer */
-    .matrix-wrapper {
-      position: relative;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 1.5rem;
-      height: 400px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .quadrant-box {
-      border-radius: 14px;
-      padding: 1.2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid var(--card-border);
-      transition: var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .q-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .q-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      line-height: 1.3;
-    }
-
-    /* Active Quadrant Styles */
-    .q-monitor { background: rgba(245, 158, 11, 0.05); }
-    .q-monitor.active { background: rgba(245, 158, 11, 0.2); border-color: var(--amber); box-shadow: 0 0 30px rgba(245, 158, 11, 0.3); }
-
-    .q-retain { background: rgba(244, 63, 94, 0.05); }
-    .q-retain.active { background: rgba(244, 63, 94, 0.2); border-color: var(--rose); box-shadow: 0 0 30px rgba(244, 63, 94, 0.3); }
-
-    .q-core { background: rgba(99, 102, 241, 0.05); }
-    .q-core.active { background: rgba(99, 102, 241, 0.2); border-color: var(--indigo); box-shadow: 0 0 30px rgba(99, 102, 241, 0.3); }
-
-    .q-invest { background: rgba(16, 185, 129, 0.05); }
-    .q-invest.active { background: rgba(16, 185, 129, 0.2); border-color: var(--emerald); box-shadow: 0 0 30px rgba(16, 185, 129, 0.3); }
-
-    /* Action Recommendation Banner */
-    .strategy-banner {
-      background: rgba(15, 23, 42, 0.8);
-      border-left: 4px solid var(--indigo);
-      border-radius: 12px;
-      padding: 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    /* SHAP Feature Impact Bars */
-    .shap-section {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-
-    .shap-column h4 {
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 0.8rem;
-    }
-
-    .shap-bar-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .shap-bar-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-    }
-
-    .shap-bar-track {
-      width: 100%;
-      height: 7px;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .shap-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-    }
-
-    /* Table Component */
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
       text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 3px solid transparent;
+      color: #CBD5E1;
+      padding: 9px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.09); color: #FFFFFF; transform: translateX(2px); }
+    .nav-item.active { background: rgba(37, 99, 235, 0.25); border-left-color: #60A5FA; color: #FFFFFF; font-weight: 600; }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      color: #94A3B8;
     }
 
-    .data-table th {
-      padding: 0.8rem 1rem;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--card-border);
-      font-weight: 700;
-      text-transform: uppercase;
-      font-size: 0.72rem;
+    .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      height: 56px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .page-title { font-size: 16px; font-weight: 600; color: var(--navy); }
+    .topbar-right { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+    .user-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: var(--text-primary);
+      font-weight: 500;
     }
 
-    .data-table td {
-      padding: 0.8rem 1rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes growWidth {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes drawRing {
+      from { stroke-dashoffset: 360; }
     }
 
-    .data-table tr:hover {
-      background: rgba(255, 255, 255, 0.03);
+    .content { padding: 24px; max-width: 1400px; width: 100%; }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeSlideIn 0.28s ease-out; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title { font-size: 15px; font-weight: 600; color: var(--navy); }
+    .card-subtitle { font-size: 12px; color: var(--slate); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08); }
+    .kpi-card:nth-child(1) { border-top-color: #2563EB; }
+    .kpi-card:nth-child(2) { border-top-color: #DC2626; }
+    .kpi-card:nth-child(3) { border-top-color: #0D9488; }
+    .kpi-card:nth-child(4) { border-top-color: #D97706; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--slate); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-value { font-size: 24px; font-weight: 700; color: var(--navy); margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .kpi-meta { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .sidebar { position: fixed; left: -260px; top: 0; bottom: 0; z-index: 50; transition: left 0.2s ease; }
+      .sidebar.open { left: 0; }
+      .menu-toggle { display: inline-block; }
     }
 
-    .badge {
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
+    /* Forms & Buttons */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--text-primary);
+      background: var(--surface);
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(23, 43, 77, 0.2);
+      border-color: var(--navy);
     }
 
-    .badge-rose { background: rgba(244, 63, 94, 0.2); color: var(--rose); }
-    .badge-emerald { background: rgba(16, 185, 129, 0.2); color: var(--emerald); }
-    .badge-gray { background: rgba(255, 255, 255, 0.1); color: var(--text-muted); }
-    .badge-indigo { background: rgba(99, 102, 241, 0.2); color: var(--indigo); }
-    .badge-cyan { background: rgba(6, 182, 212, 0.2); color: var(--cyan); }
-
-    .btn-action-sm {
-      background: rgba(99, 102, 241, 0.15);
-      border: 1px solid rgba(99, 102, 241, 0.4);
-      color: white;
-      padding: 0.35rem 0.8rem;
-      border-radius: 8px;
-      font-size: 0.75rem;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: var(--transition);
+      border: 1px solid transparent;
     }
+    .btn-primary { background: var(--navy); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--navy-hover); }
+    .btn-secondary { background: var(--surface); color: var(--navy); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--bg); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .btn-action-sm:hover {
-      background: var(--indigo);
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    /* Badges & Banners */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
     }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+    .badge-critical { background: var(--critical-bg); color: var(--critical); }
+    .badge-info { background: var(--info-bg); color: var(--info); }
+    .badge-neutral { background: var(--bg); color: var(--text-secondary); border: 1px solid var(--border); }
 
-    /* Tab content hide/show */
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
+    .notice {
+      padding: 12px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+    .notice-warning { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+    .notice-error { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+      background: #F8FAFC;
+      white-space: nowrap;
+    }
+    tbody tr:hover { background: #F8FAFC; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Distribution Bars */
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; }
+    .bar-label { width: 72px; color: var(--text-secondary); font-weight: 500; }
+    .bar-track { flex: 1; height: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #2563EB; transform-origin: left; animation: growWidth 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    #attrDistChart .bar-fill { background: #DC2626; }
+    #promoDistChart .bar-fill { background: #0D9488; }
+    .xai-bar-fill { position: absolute; top: 1px; bottom: 1px; border-radius: 2px; transition: width 0.45s ease; }
+    .bar-val { width: 54px; text-align: right; font-variant-numeric: tabular-nums; color: var(--text-primary); font-weight: 600; }
+
+    /* 2x2 Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 760px) { .matrix-grid { grid-template-columns: 1fr; } }
+    .quadrant {
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .quadrant:hover { border-color: var(--navy); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08); }
+    .quadrant.selected { border: 2px solid var(--navy); border-left-width: 5px; background: #F8FAFC; }
+    .quadrant-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .quadrant-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .quadrant-count { font-size: 22px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .quadrant-rule { font-size: 12px; color: var(--slate); margin-bottom: 10px; }
+
+    .pagination { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 13px; color: var(--slate); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 16px; }
+    .toolbar .field { margin-bottom: 0; min-width: 170px; flex: 1; }
+
+    /* Pictorial Charts, Gauges, XAI Bars & 3D Canvas */
+    .chart-flex { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .legend-list { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 180px; }
+    .legend-item { display: flex; align-items: center; justify-content: space-between; font-size: 12px; gap: 8px; }
+    .legend-left { display: flex; align-items: center; gap: 8px; color: var(--text-primary); font-weight: 500; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+    .gauge-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .gauge-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; text-align: center; background: #FAFBFC; }
+    .gauge-title { font-size: 11px; font-weight: 600; color: var(--slate); text-transform: uppercase; margin-bottom: 4px; }
+
+    .xai-bar-row { display: grid; grid-template-columns: 150px 1fr 56px; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+    .xai-bar-track { position: relative; height: 12px; background: var(--bg); border-radius: 3px; overflow: hidden; }
+    .xai-bar-center { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border-strong); }
+    .xai-bar-fill { position: absolute; top: 1px; bottom: 1px; border-radius: 2px; }
+
+    .canvas-3d-wrap {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #FAFBFC;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    #matrix3dCanvas { width: 100%; height: 380px; display: block; cursor: grab; }
+    #matrix3dCanvas:active { cursor: grabbing; }
+    .canvas-3d-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--slate);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .canvas-3d-tooltip {
+      position: absolute;
+      pointer-events: none;
+      display: none;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 7px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      line-height: 1.4;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+      z-index: 10;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <div class="logo-container">T</div>
-        <div class="brand-title">
-          <h1>Talent Risk Scoring System</h1>
-          <p>AI Corporate HR Analytics • Attrition Risk & Promotion Readiness 2x2 Matrix</p>
-        </div>
+
+  <!-- Login View -->
+  <div id="loginShell" class="login-shell">
+    <div class="login-card">
+      <div class="login-brand">
+        <h1>Talent Risk Scoring System</h1>
+        <p>Enterprise Workforce Analytics &amp; Governance</p>
       </div>
-
-      <div class="nav-tabs">
-        <div class="nav-tab active" onclick="switchTab('single')">Single Employee Evaluation</div>
-        <div class="nav-tab" onclick="switchTab('dataset')">📁 Real Dataset Explorer</div>
-      </div>
-    </header>
-
-    <!-- 1. Single Employee Tab Content -->
-    <div id="tabSingle" class="tab-content active">
-      <div class="app-layout">
-        <!-- Form Input Card -->
-        <div class="card">
-          <div class="card-header">
-            <span>👤 Employee Profile</span>
-          </div>
-
-          <form id="employeeForm">
-            <div class="form-grid">
-              <div class="form-group span-2">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.3rem;">
-                  <label>Employee Identifier / Number</label>
-                  <span id="empIdBadge" class="badge badge-gray" style="font-size: 0.68rem;">Dataset Lookup</span>
-                </div>
-                <input type="text" id="employee_id" value="EMP_78492" placeholder="e.g. EMP_78492 or 1042" required oninput="onEmpIdInput()" style="width: 100%;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.35rem; min-height: 1.1rem;">
-                  <div id="empIdInfo" style="font-size: 0.72rem; color: var(--text-muted); flex: 1;"></div>
-                  <button type="button" class="btn-action-sm" onclick="lookupEmpId()" style="white-space: nowrap; padding: 0.3rem 0.65rem; font-size: 0.7rem;">🔍 Lookup ID</button>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label>Department</label>
-                <select id="department">
-                  <option value="R&D" selected>R&D</option>
-                  <option value="Sales">Sales</option>
-                  <option value="Human Resources">Human Resources</option>
-                  <option value="Technology">Technology</option>
-                  <option value="Operations">Operations</option>
-                  <option value="Finance">Finance</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label>Gender</label>
-                <select id="gender">
-                  <option value="Female" selected>Female</option>
-                  <option value="Male">Male</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label>Age</label>
-                <input type="number" id="age" value="32" min="18" max="80">
-              </div>
-
-              <div class="form-group">
-                <label>Education Level</label>
-                <select id="education_level">
-                  <option value="1">1 - High School</option>
-                  <option value="2">2 - College</option>
-                  <option value="3" selected>3 - Bachelor's</option>
-                  <option value="4">4 - Master's</option>
-                  <option value="5">5 - Doctorate</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label>Tenure (Years)</label>
-                <input type="number" id="tenure_years" value="4.5" step="0.5">
-              </div>
-
-              <div class="form-group">
-                <label>Yrs Since Promotion</label>
-                <input type="number" id="years_since_promotion" value="3.0" step="0.5">
-              </div>
-
-              <div class="form-group">
-                <label>Monthly Income ($)</label>
-                <input type="number" id="monthly_income" value="5800" step="100">
-              </div>
-
-              <div class="form-group">
-                <label>Overtime</label>
-                <select id="overtime_status">
-                  <option value="1" selected>Yes (1)</option>
-                  <option value="0">No (0)</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label>Satisfaction (1-5)</label>
-                <input type="number" id="satisfaction_score" value="2.2" step="0.1" min="1" max="5">
-              </div>
-
-              <div class="form-group">
-                <label>Performance Rating</label>
-                <input type="number" id="performance_rating" value="3.5" step="0.1" min="1" max="5">
-              </div>
-
-              <div class="form-group">
-                <label>KPI Met >80%</label>
-                <select id="kpi_met_above_80">
-                  <option value="1" selected>Yes (1)</option>
-                  <option value="0">No (0)</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label>Awards Won</label>
-                <select id="awards_won">
-                  <option value="0" selected>No (0)</option>
-                  <option value="1">Yes (1)</option>
-                </select>
-              </div>
-            </div>
-
-            <button type="submit" class="btn-submit" id="btnSubmit">⚡ Evaluate Talent Risk & Readiness</button>
-          </form>
+      <div id="loginError" class="notice notice-error" style="display:none;"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" type="text" required autocomplete="username" placeholder="Enter username">
         </div>
-
-        <!-- Right Column: Visual Dashboard -->
-        <div class="right-column">
-          <div class="metrics-row">
-            <div class="metric-card">
-              <span class="metric-title">ATTRITION RISK SCORE</span>
-              <span class="metric-val" id="valAttrition" style="color: var(--rose);">--%</span>
-              <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="barAttrition" style="width: 0%; background: var(--rose);"></div>
-              </div>
-            </div>
-
-            <div class="metric-card">
-              <span class="metric-title">PROMOTION READINESS SCORE</span>
-              <span class="metric-val" id="valPromotion" style="color: var(--emerald);">--%</span>
-              <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="barPromotion" style="width: 0%; background: var(--emerald);"></div>
-              </div>
-            </div>
-
-            <div class="metric-card">
-              <span class="metric-title">TALENT QUADRANT</span>
-              <span class="metric-val" id="valQuadrant" style="font-size: 1.1rem; color: var(--indigo);">Ready</span>
-              <span style="font-size: 0.75rem; color: var(--text-muted);" id="valPriority">PRIORITY: MEDIUM</span>
-            </div>
-          </div>
-
-          <!-- 2x2 Matrix Canvas Visualizer -->
-          <div class="card" style="position: relative;">
-            <div class="card-header">
-              <span>🎯 2x2 Talent Matrix Visualizer</span>
-              <span style="font-size: 0.78rem; font-weight: 500; color: var(--text-muted);">Thresholds: 50% Attrition | 50% Promotion</span>
-            </div>
-
-            <div style="position: relative;">
-              <div class="matrix-wrapper">
-                <div class="quadrant-box q-monitor" id="q_monitor">
-                  <div class="q-title" style="color: var(--amber);">⚠️ Monitor & Engage</div>
-                  <div class="q-sub">High Attrition Risk (>50%)<br>Low Promotion Readiness (≤50%)</div>
-                </div>
-
-                <div class="quadrant-box q-retain" id="q_retain">
-                  <div class="q-title" style="color: var(--rose);">🚨 Urgent Retention & Key Talent</div>
-                  <div class="q-sub">High Attrition Risk (>50%)<br>High Promotion Readiness (>50%)</div>
-                </div>
-
-                <div class="quadrant-box q-core" id="q_core">
-                  <div class="q-title" style="color: var(--indigo);">💼 Core Performer / Low Priority</div>
-                  <div class="q-sub">Low Attrition Risk (≤50%)<br>Low Promotion Readiness (≤50%)</div>
-                </div>
-
-                <div class="quadrant-box q-invest" id="q_invest">
-                  <div class="q-title" style="color: var(--emerald);">🌱 Invest & Fast-Track</div>
-                  <div class="q-sub">Low Attrition Risk (≤50%)<br>High Promotion Readiness (>50%)</div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-
-          <!-- HR Recommendation Strategy Banner -->
-          <div class="strategy-banner" id="strategyBanner">
-            <span style="font-size: 0.75rem; font-weight: 800; color: var(--indigo);" id="strategyCode">HR ACTION RECOMMENDATION</span>
-            <p style="font-size: 0.95rem; font-weight: 500; color: var(--text-heading);" id="strategyText">Run prediction to generate custom HR strategy.</p>
-          </div>
-
-          <!-- SHAP Drivers Section -->
-          <div class="card">
-            <div class="card-header">
-              <span>🔍 Top SHAP Feature Attributions</span>
-            </div>
-
-            <div class="shap-section">
-              <div class="shap-column">
-                <h4 style="color: var(--rose);">Attrition Risk Feature Impact</h4>
-                <div id="attritionShapList">
-                  <div style="font-size: 0.8rem; color: var(--text-muted);">No drivers evaluated.</div>
-                </div>
-              </div>
-
-              <div class="shap-column">
-                <h4 style="color: var(--emerald);">Promotion Readiness Feature Impact</h4>
-                <div id="promotionShapList">
-                  <div style="font-size: 0.8rem; color: var(--text-muted);">No drivers evaluated.</div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password">
         </div>
-      </div>
-    </div>
-
-    <!-- 2. Real Dataset Explorer Tab Content -->
-    <div id="tabDataset" class="tab-content">
-      <div class="card">
-        <div class="card-header">
-          <span>📁 Real Employee Dataset Explorer</span>
-          <span style="font-size: 0.8rem; font-weight: 600; color: var(--indigo);" id="datasetCounter">Loaded 56,278 Records</span>
-        </div>
-
-        <!-- Dataset Filters Bar -->
-        <div style="display: flex; gap: 1rem; margin-bottom: 1.2rem; flex-wrap: wrap; align-items: flex-end;">
-          <div style="flex: 1.2; min-width: 220px;">
-            <label>Dataset Target Source</label>
-            <select id="dsSourceSelect" onchange="fetchDatasetRecords()" style="width: 100%; margin-top: 0.3rem;">
-              <option value="unified" selected>Unified Master (IBM + Promotion: 56,278 Records)</option>
-              <option value="ibm">IBM HR Attrition Dataset (1,470 Records)</option>
-              <option value="promotion">HR Promotion Prediction Dataset (54,808 Records)</option>
-            </select>
-          </div>
-
-          <div style="flex: 1; min-width: 160px;">
-            <label>Department Filter</label>
-            <select id="dsDeptSelect" onchange="fetchDatasetRecords()" style="width: 100%; margin-top: 0.3rem;">
-              <option value="ALL" selected>All Departments</option>
-              <option value="Sales">Sales</option>
-              <option value="R&D">R&D</option>
-              <option value="Technology">Technology</option>
-              <option value="Operations">Operations</option>
-              <option value="Human Resources">Human Resources</option>
-              <option value="Finance">Finance</option>
-            </select>
-          </div>
-
-          <div style="flex: 1.2; min-width: 200px;">
-            <label>Search Employee ID / Number</label>
-            <input type="text" id="dsSearchInput" placeholder="Search ID or Emp #" oninput="fetchDatasetRecords()" style="width: 100%; margin-top: 0.3rem; padding: 0.55rem 0.8rem; background: rgba(15, 23, 42, 0.9); border: 1px solid var(--card-border); color: var(--text-heading); border-radius: 8px; font-size: 0.85rem;">
-          </div>
-        </div>
-
-        <!-- Interactive Table -->
-        <div style="overflow-x: auto;">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Pseudonym ID</th>
-                <th>Employee #</th>
-                <th>Dept</th>
-                <th>Gender</th>
-                <th>Age</th>
-                <th>Tenure</th>
-                <th>Yrs Since Promo</th>
-                <th>Monthly Income</th>
-                <th>Perf Rating</th>
-                <th>Target Attrition</th>
-                <th>Target Promotion</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="datasetTableBody">
-              <tr>
-                <td colspan="12" style="text-align: center; padding: 2rem; color: var(--text-muted);">
-                  Loading authentic Kaggle dataset records...
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:6px;">Sign In</button>
+      </form>
+      <div class="notice" style="margin-top:18px; margin-bottom:0; font-size:12px;">
+        <strong>Local Evaluation Accounts:</strong><br>
+        <code>superadmin</code> / <code>Admin@2026!</code> (Super Admin)<br>
+        <code>hradmin</code> / <code>HrAdmin@2026!</code> (HR Admin)<br>
+        <code>analyst</code> / <code>Analyst@2026!</code> (HR Analyst)<br>
+        <code>viewer</code> / <code>Viewer@2026!</code> (HR Viewer)
       </div>
     </div>
   </div>
 
-  <script>
-    const presets = {
-      flight_risk: {
-        employee_id: "EMP_FLIGHT_99",
-        department: "Sales",
-        gender: "Male",
-        age: 27,
-        education_level: 3,
-        tenure_years: 2.0,
-        years_since_promotion: 2.0,
-        monthly_income: 3400,
-        overtime_status: "1",
-        satisfaction_score: 1.5,
-        performance_rating: 3.8,
-        kpi_met_above_80: "1",
-        awards_won: "0"
-      },
-      high_potential: {
-        employee_id: "EMP_STAR_01",
-        department: "Technology",
-        gender: "Female",
-        age: 34,
-        education_level: 4,
-        tenure_years: 6.0,
-        years_since_promotion: 3.5,
-        monthly_income: 14000,
-        overtime_status: "0",
-        satisfaction_score: 4.5,
-        performance_rating: 4.8,
-        kpi_met_above_80: "1",
-        awards_won: "1"
-      },
-      core: {
-        employee_id: "EMP_CORE_44",
-        department: "R&D",
-        gender: "Female",
-        age: 32,
-        education_level: 3,
-        tenure_years: 4.5,
-        years_since_promotion: 2.5,
-        monthly_income: 6200,
-        overtime_status: "0",
-        satisfaction_score: 3.5,
-        performance_rating: 3.2,
-        kpi_met_above_80: "0",
-        awards_won: "0"
-      }
-    };
+  <!-- Main Enterprise Application -->
+  <div id="appShell" class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="title">Talent Risk Platform</div>
+        <div class="subtitle">Workforce Analytics v2.0</div>
+      </div>
+      <nav class="nav-list" aria-label="Primary Navigation">
+        <button class="nav-item active" data-view="dashboard">Executive Dashboard</button>
+        <button class="nav-item" data-view="matrix">Talent Risk Matrix</button>
+        <button class="nav-item" data-view="directory">Employee Directory</button>
+        <button class="nav-item" data-view="assessment">Risk Assessment</button>
+        <button class="nav-item" data-view="recommendations">HR Recommendations</button>
+        <button class="nav-item" data-view="fairness" data-perm="fairness">Fairness &amp; Bias</button>
+        <button class="nav-item" data-view="models" data-perm="models_read">Model Monitoring</button>
+        <button class="nav-item" data-view="data" data-perm="data_read">Data Management</button>
+      </nav>
+      <div id="roleScopeFooter" class="sidebar-footer">
+        Decision-support screening only. Human HR review required for all actions.
+      </div>
+    </aside>
 
-    function loadPreset(key) {
-      const p = presets[key];
-      for (const field in p) {
-        const el = document.getElementById(field);
-        if (el) el.value = p[field];
-      }
-      onEmpIdInput();
-      runEvaluation();
-    }
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="menu-toggle" type="button">Menu</button>
+          <span id="pageTitle" class="page-title">Executive Dashboard</span>
+        </div>
+        <div class="topbar-right">
+          <span id="userChip" class="user-chip">User</span>
+          <button id="logoutBtn" class="btn btn-secondary btn-sm" type="button">Sign Out</button>
+        </div>
+      </header>
 
-    function switchTab(tab) {
-      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-
-      if (tab === 'single') {
-        document.querySelectorAll('.nav-tab')[0].classList.add('active');
-        document.getElementById('tabSingle').classList.add('active');
-      } else if (tab === 'dataset') {
-        document.querySelectorAll('.nav-tab')[1].classList.add('active');
-        document.getElementById('tabDataset').classList.add('active');
-        fetchDatasetRecords();
-      }
-    }
-
-    async function lookupEmpId() {
-      const idVal = document.getElementById('employee_id').value.trim();
-      if (!idVal) return;
-      const infoEl = document.getElementById('empIdInfo');
-      const badgeEl = document.getElementById('empIdBadge');
-
-      infoEl.innerHTML = '<span style="color: var(--indigo);">Searching dataset...</span>';
-
-      try {
-        const res = await fetch(`/api/employee/${encodeURIComponent(idVal)}`);
-        const data = await res.json();
-
-        if (data.found && data.record) {
-          badgeEl.className = 'badge badge-emerald';
-          badgeEl.innerText = `Emp #${data.employee_number}`;
-          infoEl.innerHTML = `<span style="color: var(--emerald);">✅ Employee found in dataset! Employee Number: <strong>${data.employee_number}</strong> (${data.record.department}, Age ${data.record.age}). Loaded profile.</span>`;
-          loadRecordToForm(data.record, false);
-        } else {
-          badgeEl.className = 'badge badge-cyan';
-          badgeEl.innerText = `NEW Identifier`;
-          infoEl.innerHTML = `<span style="color: var(--amber);">⚡ New Employee Identifier <strong>'${idVal}'</strong>. Will be automatically added to dataset upon evaluation.</span>`;
-        }
-      } catch (err) {
-        infoEl.innerHTML = `<span style="color: var(--rose);">Error looking up ID: ${err.message}</span>`;
-      }
-    }
-
-    function onEmpIdInput() {
-      const badgeEl = document.getElementById('empIdBadge');
-      const infoEl = document.getElementById('empIdInfo');
-      badgeEl.className = 'badge badge-gray';
-      badgeEl.innerText = 'Dataset Lookup';
-      infoEl.innerText = '';
-    }
-
-    async function fetchDatasetRecords() {
-      const src = document.getElementById('dsSourceSelect').value;
-      const dept = document.getElementById('dsDeptSelect').value;
-      const search = document.getElementById('dsSearchInput') ? document.getElementById('dsSearchInput').value : '';
-      const tbody = document.getElementById('datasetTableBody');
-
-      tbody.innerHTML = '<tr><td colspan="12" style="text-align: center; padding: 2rem; color: var(--text-muted);">Fetching records from server...</td></tr>';
-
-      try {
-        const res = await fetch(`/api/dataset?dataset_type=${src}&department=${dept}&search_id=${encodeURIComponent(search)}&limit=50`);
-        const data = await res.json();
-
-        document.getElementById('datasetCounter').innerText = `Displaying ${data.records.length} of ${data.total_records.toLocaleString()} Records`;
-
-        tbody.innerHTML = data.records.map(r => `
-          <tr>
-            <td style="font-weight: 700;">${r.employee_id || 'EMP_UNKNOWN'}</td>
-            <td>${r.employee_number ? '<span class="badge badge-indigo">#' + r.employee_number + '</span>' : '<span class="badge badge-gray">N/A</span>'}</td>
-            <td>${r.department || 'Operations'}</td>
-            <td>${r.gender || 'Female'}</td>
-            <td>${r.age || 30}</td>
-            <td>${r.tenure_years !== null ? r.tenure_years + ' yrs' : '--'}</td>
-            <td>${r.years_since_promotion !== null ? r.years_since_promotion + ' yrs' : '--'}</td>
-            <td>$${r.monthly_income ? r.monthly_income.toLocaleString() : '--'}</td>
-            <td>${r.performance_rating ? r.performance_rating : '--'}</td>
-            <td>${r.target_attrition === 1 ? '<span class="badge badge-rose">Yes (1)</span>' : r.target_attrition === 0 ? '<span class="badge badge-gray">No (0)</span>' : '--'}</td>
-            <td>${r.target_promotion === 1 ? '<span class="badge badge-emerald">Yes (1)</span>' : r.target_promotion === 0 ? '<span class="badge badge-gray">No (0)</span>' : '--'}</td>
-            <td>
-              <button class="btn-action-sm" onclick='loadRecordToForm(${JSON.stringify(r).replace(/'/g, "&apos;")})'>Evaluate ⚡</button>
-            </td>
-          </tr>
-        `).join('');
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="12" style="text-align: center; color: var(--rose);">Error loading dataset: ${err.message}</td></tr>`;
-      }
-    }
-
-    function loadRecordToForm(r, triggerEval = true) {
-      document.getElementById('employee_id').value = r.employee_id || 'EMP_RECORD';
-      document.getElementById('department').value = r.department || 'R&D';
-      document.getElementById('gender').value = r.gender || 'Female';
-      document.getElementById('age').value = r.age || 30;
-      document.getElementById('education_level').value = r.education_level || 3;
-      document.getElementById('tenure_years').value = r.tenure_years || 4.0;
-      document.getElementById('years_since_promotion').value = r.years_since_promotion || 2.0;
-      document.getElementById('monthly_income').value = r.monthly_income || 6000;
-      document.getElementById('overtime_status').value = r.overtime_status !== undefined ? String(r.overtime_status) : "0";
-      document.getElementById('satisfaction_score').value = r.satisfaction_score || 3.0;
-      document.getElementById('performance_rating').value = r.performance_rating || 3.5;
-      document.getElementById('kpi_met_above_80').value = r.kpi_met_above_80 !== undefined ? String(r.kpi_met_above_80) : "1";
-      document.getElementById('awards_won').value = r.awards_won !== undefined ? String(r.awards_won) : "0";
-
-      const badgeEl = document.getElementById('empIdBadge');
-      const infoEl = document.getElementById('empIdInfo');
-      if (r.employee_number) {
-        badgeEl.className = 'badge badge-emerald';
-        badgeEl.innerText = `Emp #${r.employee_number}`;
-        infoEl.innerHTML = `<span style="color: var(--emerald);">✅ Employee <strong>${r.employee_id}</strong> (Emp #${r.employee_number}) loaded from dataset.</span>`;
-      }
-
-      if (triggerEval) {
-        switchTab('single');
-        runEvaluation();
-      }
-    }
-
-    async function runEvaluation() {
-      const payload = {
-        employee_id: document.getElementById('employee_id').value,
-        department: document.getElementById('department').value,
-        gender: document.getElementById('gender').value,
-        age: parseInt(document.getElementById('age').value),
-        education_level: parseInt(document.getElementById('education_level').value),
-        tenure_years: parseFloat(document.getElementById('tenure_years').value),
-        years_since_promotion: parseFloat(document.getElementById('years_since_promotion').value),
-        num_trainings_last_year: 2,
-        performance_rating: parseFloat(document.getElementById('performance_rating').value),
-        kpi_met_above_80: parseInt(document.getElementById('kpi_met_above_80').value),
-        awards_won: parseInt(document.getElementById('awards_won').value),
-        overtime_status: parseInt(document.getElementById('overtime_status').value),
-        satisfaction_score: parseFloat(document.getElementById('satisfaction_score').value),
-        monthly_income: parseFloat(document.getElementById('monthly_income').value),
-        stock_option_level: 1
-      };
-
-      const btn = document.getElementById('btnSubmit');
-      btn.innerText = "⏳ Scoring via Dual XGBoost Engine...";
-      btn.disabled = true;
-
-      try {
-        const res = await fetch('/predict', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        const data = await res.json();
-        updateDashboard(data);
-
-        // Update ID info badge
-        const badgeEl = document.getElementById('empIdBadge');
-        const infoEl = document.getElementById('empIdInfo');
-        if (data.is_new_record) {
-          badgeEl.className = 'badge badge-cyan';
-          badgeEl.innerText = `Emp #${data.employee_number || data.employee_id}`;
-          infoEl.innerHTML = `<span style="color: var(--cyan);">✨ NEW Employee profile added to master dataset! Emp #${data.employee_number || data.employee_id}</span>`;
-        } else if (data.employee_number) {
-          badgeEl.className = 'badge badge-emerald';
-          badgeEl.innerText = `Emp #${data.employee_number}`;
-        }
-      } catch (err) {
-        console.error("Prediction error:", err);
-      } finally {
-        btn.innerText = "⚡ Evaluate Talent Risk & Readiness";
-        btn.disabled = false;
-      }
-    }
-
-    function updateDashboard(data) {
-      const pAttr = data.attrition_risk_score;
-      const pPromo = data.promotion_readiness_score;
-
-      document.getElementById('valAttrition').innerText = (pAttr * 100).toFixed(1) + '%';
-      document.getElementById('valPromotion').innerText = (pPromo * 100).toFixed(1) + '%';
-      document.getElementById('valQuadrant').innerText = data.quadrant.split('/')[0];
-      document.getElementById('valPriority').innerText = 'PRIORITY: ' + data.priority_level;
-
-      document.getElementById('barAttrition').style.width = (pAttr * 100) + '%';
-      document.getElementById('barPromotion').style.width = (pPromo * 100) + '%';
-
-      const marker = document.getElementById('targetMarker');
-      if (marker) {
-        const markerX = Math.min(Math.max(pPromo * 100, 5), 95);
-        const markerY = Math.min(Math.max((1.0 - pAttr) * 100, 5), 95);
-        marker.style.left = markerX + '%';
-        marker.style.top = markerY + '%';
-      }
-
-      document.querySelectorAll('.quadrant-box').forEach(q => q.classList.remove('active'));
-
-      if (data.quadrant.includes("Urgent Retention")) {
-        document.getElementById('q_retain').classList.add('active');
-        document.getElementById('strategyBanner').style.borderLeftColor = 'var(--rose)';
-      } else if (data.quadrant.includes("Invest")) {
-        document.getElementById('q_invest').classList.add('active');
-        document.getElementById('strategyBanner').style.borderLeftColor = 'var(--emerald)';
-      } else if (data.quadrant.includes("Monitor")) {
-        document.getElementById('q_monitor').classList.add('active');
-        document.getElementById('strategyBanner').style.borderLeftColor = 'var(--amber)';
-      } else {
-        document.getElementById('q_core').classList.add('active');
-        document.getElementById('strategyBanner').style.borderLeftColor = 'var(--indigo)';
-      }
-
-      document.getElementById('strategyCode').innerText = data.action_code + ' • PRIORITY: ' + data.priority_level;
-      document.getElementById('strategyText').innerText = data.hr_action_recommendation;
-
-      renderShapBars(data.top_attrition_drivers, 'attritionShapList', 'var(--rose)');
-      renderShapBars(data.top_promotion_drivers, 'promotionShapList', 'var(--emerald)');
-    }
-
-    function renderShapBars(drivers, elementId, color) {
-      const container = document.getElementById(elementId);
-      if (!drivers || drivers.length === 0) {
-        container.innerHTML = '<div style="font-size: 0.8rem; color: var(--text-muted);">No drivers identified.</div>';
-        return;
-      }
-
-      const maxImpact = Math.max(...drivers.map(d => Math.abs(d.shap_impact)), 0.1);
-
-      container.innerHTML = drivers.map(d => {
-        const pct = Math.min((Math.abs(d.shap_impact) / maxImpact) * 100, 100);
-        return `
-          <div class="shap-bar-item">
-            <div class="shap-bar-meta">
-              <span style="font-weight: 600;">${d.feature_name}</span>
-              <span style="color: ${d.direction === 'increases_risk' ? 'var(--rose)' : 'var(--emerald)'};">
-                ${d.direction === 'increases_risk' ? '▲ +' : '▼ -'}${Math.abs(d.shap_impact).toFixed(3)}
-              </span>
+      <main class="content">
+        <!-- 1. Executive Dashboard -->
+        <section id="view-dashboard" class="view active">
+          <div id="syntheticBanner" class="notice notice-warning" style="display:none;">
+            <strong>Dataset Provenance Notice:</strong> The active dataset is synthetic/mapped fallback data and does not represent real employees.
+          </div>
+          <div id="dashKpis" class="kpi-grid"></div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Talent Matrix Quadrant Share</span>
+                <span class="card-subtitle">Interactive Donut Breakdown</span>
+              </div>
+              <div id="quadrantDonutWrap" class="chart-flex"></div>
             </div>
-            <div class="shap-bar-track">
-              <div class="shap-bar-fill" style="width: ${pct}%; background: ${d.direction === 'increases_risk' ? 'var(--rose)' : 'var(--emerald)'};"></div>
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Department Risk vs. Readiness</span>
+                <span class="card-subtitle">Visual Comparison (%)</span>
+              </div>
+              <div id="deptSvgChart"></div>
             </div>
           </div>
-        `;
-      }).join('');
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Attrition Risk Distribution</span>
+                <span class="card-subtitle">Calibrated Probability Buckets</span>
+              </div>
+              <div id="attrDistChart"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Promotion Readiness Distribution</span>
+                <span class="card-subtitle">Calibrated Probability Buckets</span>
+              </div>
+              <div id="promoDistChart"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Department-Wise Risk &amp; Readiness Comparison</span>
+              <span class="card-subtitle">Aggregated from active model predictions</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Department</th>
+                    <th>Employees</th>
+                    <th>Avg Attrition Risk</th>
+                    <th>Avg Promotion Readiness</th>
+                  </tr>
+                </thead>
+                <tbody id="deptTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Talent Risk & Value Matrix -->
+        <section id="view-matrix" class="view">
+          <div class="notice">
+            <strong>Screening Policy:</strong> Quadrant assignments are statistical model-based screening categories (Thresholds: Attrition &gt; 50%, Promotion &gt; 50%), not automated employment decisions.
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="field">
+                <label for="matrixDeptFilter">Department</label>
+                <select id="matrixDeptFilter">
+                  <option value="ALL">All Departments</option>
+                  <option value="R&amp;D">R&amp;D</option>
+                  <option value="Sales">Sales</option>
+                  <option value="Technology">Technology</option>
+                  <option value="Operations">Operations</option>
+                  <option value="Human Resources">Human Resources</option>
+                  <option value="Finance">Finance</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="matrixRiskFilter">Quadrant</label>
+                <select id="matrixRiskFilter">
+                  <option value="ALL">All Quadrants</option>
+                  <option value="Urgent Retention & Key Talent">Urgent Retention &amp; Key Talent</option>
+                  <option value="Invest & Fast-Track">Invest &amp; Fast-Track</option>
+                  <option value="Monitor & Engage">Monitor &amp; Engage</option>
+                  <option value="Core Performer / Low Priority">Core Performer / Low Priority</option>
+                </select>
+              </div>
+              <button id="toggleMatrixAccessible" class="btn btn-secondary" type="button">Toggle Table View</button>
+            </div>
+            <div class="canvas-3d-wrap">
+              <div class="canvas-3d-toolbar">
+                <span><strong>3D Workforce Risk Landscape</strong> — X: Promotion Readiness | Y: Attrition Risk | Z: Tenure (Yrs) &middot; Drag to rotate, scroll to zoom, click point to assess</span>
+                <div style="display:flex; gap:6px;">
+                  <button id="toggle3dSpin" class="btn btn-secondary btn-sm" type="button">Pause Orbit</button>
+                  <button id="reset3dCam" class="btn btn-secondary btn-sm" type="button">Reset 3D View</button>
+                </div>
+              </div>
+              <canvas id="matrix3dCanvas"></canvas>
+              <div id="matrix3dTooltip" class="canvas-3d-tooltip"></div>
+            </div>
+            <div id="matrixVisual" class="matrix-grid"></div>
+            <div id="matrixAccessibleTable" class="table-wrap" style="display:none; margin-top:16px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span id="matrixSelectedTitle" class="card-title">Selected Quadrant Employees</span>
+              <span class="card-subtitle">Pseudonymized IDs only</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Employee ID</th>
+                    <th>Department</th>
+                    <th>Tenure (Yrs)</th>
+                    <th>Attrition Prob</th>
+                    <th>Promotion Prob</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="matrixEmpBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Employee Directory -->
+        <section id="view-directory" class="view">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Employee Directory</span>
+              <button id="exportCsvBtn" class="btn btn-secondary btn-sm" type="button">Export CSV</button>
+            </div>
+            <div class="toolbar">
+              <div class="field">
+                <label for="dirSearch">Search Employee ID</label>
+                <input id="dirSearch" type="text" placeholder="e.g. EMP_">
+              </div>
+              <div class="field">
+                <label for="dirDept">Department</label>
+                <select id="dirDept">
+                  <option value="ALL">All Departments</option>
+                  <option value="R&amp;D">R&amp;D</option>
+                  <option value="Sales">Sales</option>
+                  <option value="Technology">Technology</option>
+                  <option value="Operations">Operations</option>
+                  <option value="Human Resources">Human Resources</option>
+                  <option value="Finance">Finance</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dirQuad">Classification</label>
+                <select id="dirQuad">
+                  <option value="ALL">All Quadrants</option>
+                  <option value="Urgent Retention & Key Talent">Urgent Retention &amp; Key Talent</option>
+                  <option value="Invest & Fast-Track">Invest &amp; Fast-Track</option>
+                  <option value="Monitor & Engage">Monitor &amp; Engage</option>
+                  <option value="Core Performer / Low Priority">Core Performer / Low Priority</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dirSort">Sort By</label>
+                <select id="dirSort">
+                  <option value="attrition_probability">Attrition Probability</option>
+                  <option value="promotion_probability">Promotion Readiness</option>
+                  <option value="tenure_years">Years at Company</option>
+                  <option value="employee_id">Employee ID</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Employee ID</th>
+                    <th>Department</th>
+                    <th>Years at Company</th>
+                    <th>Attrition Prob</th>
+                    <th>Promotion Prob</th>
+                    <th>Classification</th>
+                    <th>Review Status</th>
+                    <th>Assessment</th>
+                  </tr>
+                </thead>
+                <tbody id="dirBody"></tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <span id="dirPageInfo">Showing 0 records</span>
+              <div style="display:flex; gap:8px;">
+                <button id="dirPrevBtn" class="btn btn-secondary btn-sm" type="button">Previous</button>
+                <button id="dirNextBtn" class="btn btn-secondary btn-sm" type="button">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Employee Risk Assessment -->
+        <section id="view-assessment" class="view">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Score Employee Profile</span>
+                <span class="card-subtitle">Authorized Analysts &amp; Admins</span>
+              </div>
+              <form id="scoreForm">
+                <div class="form-grid">
+                  <div class="field"><label>Employee ID</label><input id="f_emp_id" value="EMP_EVAL_001" required></div>
+                  <div class="field"><label>Department</label>
+                    <select id="f_dept">
+                      <option>R&amp;D</option><option>Sales</option><option>Technology</option>
+                      <option>Operations</option><option>Human Resources</option><option>Finance</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Education (1-5)</label><input id="f_edu" type="number" min="1" max="5" value="3"></div>
+                  <div class="field"><label>Tenure (Years)</label><input id="f_tenure" type="number" step="0.5" min="0" value="4.5"></div>
+                  <div class="field"><label>Yrs Since Promotion</label><input id="f_promo_yrs" type="number" step="0.5" min="0" value="2.0"></div>
+                  <div class="field"><label>Trainings Last Yr</label><input id="f_trainings" type="number" min="0" value="2"></div>
+                  <div class="field"><label>Performance (1-5)</label><input id="f_perf" type="number" step="0.1" min="1" max="5" value="3.5"></div>
+                  <div class="field"><label>KPI Met &gt;80%</label><select id="f_kpi"><option value="1">Yes</option><option value="0">No</option></select></div>
+                  <div class="field"><label>Awards Won</label><select id="f_awards"><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Overtime</label><select id="f_overtime"><option value="1">Yes</option><option value="0">No</option></select></div>
+                  <div class="field"><label>Satisfaction (1-5)</label><input id="f_sat" type="number" step="0.1" min="1" max="5" value="2.5"></div>
+                  <div class="field"><label>Monthly Income ($)</label><input id="f_income" type="number" min="1000" step="100" value="6200"></div>
+                  <div class="field"><label>Stock Options (0-3)</label><input id="f_stock" type="number" min="0" max="3" value="1"></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top:8px;">Run Assessment</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Assessment Result &amp; SHAP Drivers</span>
+                <span id="assessTimestamp" class="card-subtitle">Select an employee or run scoring</span>
+              </div>
+              <div id="assessContent">
+                <p style="color:var(--slate);">Select an employee from the Directory or Matrix, or submit the scoring form.</p>
+              </div>
+              <div id="reviewBox" style="display:none; margin-top:16px; border-top:1px solid var(--border); padding-top:14px;">
+                <h4 style="font-size:13px; color:var(--navy); margin-bottom:8px;">HR Human Review Record</h4>
+                <div class="field">
+                  <label for="revStatus">Review Status</label>
+                  <select id="revStatus">
+                    <option value="PENDING_REVIEW">PENDING_REVIEW</option>
+                    <option value="IN_REVIEW">IN_REVIEW</option>
+                    <option value="REVIEWED">REVIEWED</option>
+                    <option value="DEFERRED">DEFERRED</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="revNotes">Reviewer Notes</label>
+                  <textarea id="revNotes" rows="2" placeholder="Document HR review rationale..."></textarea>
+                </div>
+                <button id="saveReviewBtn" class="btn btn-primary btn-sm" type="button">Save Human Review</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. HR Action Recommendations -->
+        <section id="view-recommendations" class="view">
+          <div class="notice">
+            <strong>Governance Policy:</strong> All strategies below are rule-based and traceable to the 2x2 quadrant classification. The system never initiates termination, demotion, or opportunity denial. HR must review and document all actions.
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Quadrant Action Framework</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Quadrant</th>
+                    <th>Rule Threshold</th>
+                    <th>Priority</th>
+                    <th>Recommended HR Strategy</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Urgent Retention &amp; Key Talent</strong></td>
+                    <td class="num">Attrition &gt; 50% &amp; Promotion &gt; 50%</td>
+                    <td><span class="badge badge-critical">CRITICAL</span></td>
+                    <td>Offer a voluntary stay interview, review market equity compensation, discuss career progression, and assign mentorship.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Invest &amp; Fast-Track</strong></td>
+                    <td class="num">Attrition &le; 50% &amp; Promotion &gt; 50%</td>
+                    <td><span class="badge badge-info">HIGH</span></td>
+                    <td>Consider leadership development opportunities, high-visibility cross-functional projects, and formal promotion readiness review.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Monitor &amp; Engage</strong></td>
+                    <td class="num">Attrition &gt; 50% &amp; Promotion &le; 50%</td>
+                    <td><span class="badge badge-warning">MEDIUM</span></td>
+                    <td>Review workload, manager feedback, and satisfaction drivers; discuss professional development and role alignment.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Core Performer / Low Priority</strong></td>
+                    <td class="num">Attrition &le; 50% &amp; Promotion &le; 50%</td>
+                    <td><span class="badge badge-neutral">LOW</span></td>
+                    <td>Maintain standard engagement, routine performance appraisals, and ongoing skill development.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Fairness & Bias Monitoring -->
+        <section id="view-fairness" class="view">
+          <div class="notice">
+            <strong>Fairness &amp; Compliance Notice:</strong> Protected attributes (<code>gender</code>, <code>age</code>) are excluded from model training features and retained strictly for controlled fairness auditing. The 80% Disparate Impact Ratio is an empirical screening rule, not proof of legal compliance.
+          </div>
+          <div id="fairnessContainer"></div>
+        </section>
+
+        <!-- 7. Model Monitoring -->
+        <section id="view-models" class="view">
+          <div id="modelsContainer"></div>
+        </section>
+
+        <!-- 8. Data Management -->
+        <section id="view-data" class="view">
+          <div id="dataQualityCard" class="card"></div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Upload Validated CSV Dataset</span>
+                <span class="card-subtitle">HR Admin / Super Admin only (max 5 MB)</span>
+              </div>
+              <form id="uploadForm">
+                <div class="field">
+                  <label for="csvFileInput">Select Unified-Schema CSV</label>
+                  <input id="csvFileInput" type="file" accept=".csv" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Validate &amp; Ingest CSV</button>
+              </form>
+              <div id="uploadStatus" style="margin-top:10px; font-size:13px;"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Security &amp; Governance Audit Log</span>
+                <span class="card-subtitle">Admin View</span>
+              </div>
+              <div id="auditLogList" style="max-height:260px; overflow-y:auto; font-size:12px;"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      token: sessionStorage.getItem('talent_token') || null,
+      user: null,
+      dirOffset: 0,
+      dirLimit: 15,
+      dirTotal: 0,
+      selectedEmpId: null,
+      matrixData: null,
+      selectedQuadrant: 'Urgent Retention & Key Talent',
+      accessibleMatrix: false,
+    };
+
+    const viewTitles = {
+      dashboard: 'Executive Dashboard',
+      matrix: 'Talent Risk & Value Matrix',
+      directory: 'Employee Directory',
+      assessment: 'Employee Risk Assessment',
+      recommendations: 'HR Action Recommendations',
+      fairness: 'Fairness & Bias Monitoring',
+      models: 'Model Monitoring & Governance',
+      data: 'Data Management & Audit',
+    };
+
+    function clearEl(el) {
+      while (el.firstChild) el.removeChild(el.firstChild);
     }
 
-    document.getElementById('employeeForm').addEventListener('submit', function(e) {
+    function createEl(tag, attrs = {}, text = '') {
+      const el = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === 'class') el.className = v;
+        else if (k === 'style') el.style.cssText = v;
+        else el.setAttribute(k, v);
+      }
+      if (text !== '') el.textContent = text;
+      return el;
+    }
+
+    async function apiFetch(url, options = {}) {
+      const headers = new Headers(options.headers || {});
+      if (state.token) headers.set('Authorization', `Bearer ${state.token}`);
+      if (!(options.body instanceof FormData) && options.body && !headers.has('Content-Type')) {
+        headers.set('Content-Type', 'application/json');
+      }
+      const res = await fetch(url, { ...options, headers });
+      if (res.status === 401) {
+        signOutLocal();
+        throw new Error('Session expired. Please sign in again.');
+      }
+      if (!res.ok) {
+        let msg = `Request failed (${res.status})`;
+        try {
+          const err = await res.json();
+          if (err.detail) msg = typeof err.detail === 'string' ? err.detail : JSON.stringify(err.detail);
+        } catch (_) {}
+        throw new Error(msg);
+      }
+      const ct = res.headers.get('content-type') || '';
+      return ct.includes('application/json') ? res.json() : res.text();
+    }
+
+    function signOutLocal() {
+      state.token = null;
+      state.user = null;
+      sessionStorage.removeItem('talent_token');
+      document.getElementById('appShell').classList.remove('visible');
+      document.getElementById('loginShell').style.display = 'flex';
+    }
+
+    function hasPerm(perm) {
+      return Boolean(state.user && Array.isArray(state.user.permissions) && state.user.permissions.includes(perm));
+    }
+
+    function applyRbacUI() {
+      document.querySelectorAll('.nav-item[data-perm]').forEach((btn) => {
+        btn.style.display = hasPerm(btn.dataset.perm) ? 'flex' : 'none';
+      });
+      const exportBtn = document.getElementById('exportCsvBtn');
+      if (exportBtn) exportBtn.style.display = hasPerm('export') ? 'inline-flex' : 'none';
+
+      const scoreForm = document.getElementById('scoreForm');
+      if (scoreForm && scoreForm.parentElement) {
+        scoreForm.parentElement.style.display = hasPerm('predict') ? 'block' : 'none';
+      }
+      const auditCard = document.getElementById('auditLogList')?.closest('.card');
+      if (auditCard) auditCard.style.display = hasPerm('audit_logs') ? 'block' : 'none';
+
+      const uploadCard = document.getElementById('uploadForm')?.closest('.card');
+      if (uploadCard) uploadCard.style.display = hasPerm('data_upload') ? 'block' : 'none';
+
+      const footer = document.getElementById('roleScopeFooter');
+      if (footer && state.user) {
+        footer.textContent = `Role: ${state.user.role} | Permissions: ${(state.user.permissions || []).length} active scopes`;
+      }
+    }
+
+    async function initSession() {
+      if (!state.token) return;
+      try {
+        const me = await apiFetch('/api/v1/auth/me');
+        state.user = me;
+        document.getElementById('userChip').textContent = `${me.display_name} (${me.role})`;
+        document.getElementById('loginShell').style.display = 'none';
+        document.getElementById('appShell').classList.add('visible');
+        applyRbacUI();
+        loadView('dashboard');
+      } catch (_) {
+        signOutLocal();
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      runEvaluation();
+      const errBox = document.getElementById('loginError');
+      errBox.style.display = 'none';
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      try {
+        const res = await fetch('/api/v1/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Authentication failed.');
+        state.token = data.access_token;
+        sessionStorage.setItem('talent_token', state.token);
+        await initSession();
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = 'block';
+      }
     });
 
-    runEvaluation();
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      try { await apiFetch('/api/v1/auth/logout', { method: 'POST' }); } catch (_) {}
+      signOutLocal();
+    });
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        loadView(btn.dataset.view);
+        document.getElementById('sidebar').classList.remove('open');
+      });
+    });
+
+    function loadView(viewName) {
+      document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.view === viewName));
+      document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${viewName}`));
+      document.getElementById('pageTitle').textContent = viewTitles[viewName] || 'Talent Risk';
+
+      if (viewName === 'dashboard') loadDashboard();
+      else if (viewName === 'matrix') loadMatrix();
+      else if (viewName === 'directory') loadDirectory();
+      else if (viewName === 'fairness') loadFairness();
+      else if (viewName === 'models') loadModels();
+      else if (viewName === 'data') loadDataManagement();
+    }
+
+    function renderDistBars(containerId, distObj, total) {
+      const el = document.getElementById(containerId);
+      clearEl(el);
+      for (const [label, count] of Object.entries(distObj)) {
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        const row = createEl('div', { class: 'bar-row' });
+        row.appendChild(createEl('span', { class: 'bar-label' }, label));
+        const track = createEl('div', { class: 'bar-track' });
+        track.appendChild(createEl('div', { class: 'bar-fill', style: `width:${pct}%` }));
+        row.appendChild(track);
+        row.appendChild(createEl('span', { class: 'bar-val' }, `${count} (${pct}%)`));
+        el.appendChild(row);
+      }
+    }
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    function svgEl(tag, attrs = {}, text = '') {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+      if (text !== '') el.textContent = text;
+      return el;
+    }
+
+    const QUAD_COLORS = {
+      'Urgent Retention & Key Talent': '#B91C1C',
+      'Invest & Fast-Track': '#1D4ED8',
+      'Monitor & Engage': '#B45309',
+      'Core Performer / Low Priority': '#64748B',
+    };
+
+    function renderQuadrantDonut(quadCounts, total) {
+      const wrap = document.getElementById('quadrantDonutWrap');
+      clearEl(wrap);
+      const size = 160;
+      const cx = 80, cy = 80, r = 56, circ = 2 * Math.PI * r;
+      const svg = svgEl('svg', { width: size, height: size, viewBox: `0 0 ${size} ${size}` });
+      svg.appendChild(svgEl('circle', { cx, cy, r, fill: 'none', stroke: '#E2E8F0', 'stroke-width': 20 }));
+
+      let offset = 0;
+      const legend = createEl('div', { class: 'legend-list' });
+      Object.entries(QUAD_COLORS).forEach(([qName, color]) => {
+        const count = quadCounts[qName] || 0;
+        const frac = total > 0 ? count / total : 0;
+        if (frac > 0) {
+          const seg = svgEl('circle', {
+            cx, cy, r, fill: 'none', stroke: color, 'stroke-width': 20,
+            'stroke-dasharray': `${frac * circ} ${circ}`,
+            'stroke-dashoffset': -offset * circ,
+            transform: `rotate(-90 ${cx} ${cy})`,
+            style: 'transition: stroke-dasharray 0.6s ease; animation: drawRing 0.7s ease-out;',
+          });
+          svg.appendChild(seg);
+          offset += frac;
+        }
+        const item = createEl('div', { class: 'legend-item' });
+        const left = createEl('div', { class: 'legend-left' });
+        left.appendChild(createEl('span', { class: 'legend-dot', style: `background:${color};` }));
+        left.appendChild(createEl('span', {}, qName));
+        item.appendChild(left);
+        item.appendChild(createEl('strong', { class: 'num' }, `${count.toLocaleString()} (${(frac * 100).toFixed(1)}%)`));
+        legend.appendChild(item);
+      });
+
+      svg.appendChild(svgEl('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', fill: '#172B4D', 'font-size': '15', 'font-weight': '700' }, total.toLocaleString()));
+      wrap.appendChild(svg);
+      wrap.appendChild(legend);
+    }
+
+    function renderDeptGroupedChart(deptStats) {
+      const wrap = document.getElementById('deptSvgChart');
+      clearEl(wrap);
+      if (!deptStats.length) return;
+      const maxVal = Math.max(25, ...deptStats.map((d) => Math.max(d.avg_attrition * 100, d.avg_promotion * 100)));
+      const w = 480, h = 180, padL = 36, padB = 34, padT = 16;
+      const plotW = w - padL - 12, plotH = h - padB - padT;
+      const svg = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, style: 'width:100%; height:auto;' });
+
+      [0, 0.5, 1].forEach((t) => {
+        const y = padT + plotH * (1 - t);
+        svg.appendChild(svgEl('line', { x1: padL, y1: y, x2: w - 12, y2: y, stroke: '#E2E8F0', 'stroke-width': 1 }));
+        svg.appendChild(svgEl('text', { x: padL - 6, y: y + 4, 'text-anchor': 'end', fill: '#64748B', 'font-size': '10' }, `${Math.round(maxVal * t)}%`));
+      });
+
+      const groupW = plotW / deptStats.length;
+      const barW = Math.min(18, groupW * 0.32);
+      deptStats.forEach((d, idx) => {
+        const gx = padL + idx * groupW + groupW / 2;
+        const aH = ((d.avg_attrition * 100) / maxVal) * plotH;
+        const pH = ((d.avg_promotion * 100) / maxVal) * plotH;
+        svg.appendChild(svgEl('rect', { x: gx - barW - 2, y: padT + plotH - aH, width: barW, height: Math.max(2, aH), rx: 2, fill: '#B91C1C' }));
+        svg.appendChild(svgEl('rect', { x: gx + 2, y: padT + plotH - pH, width: barW, height: Math.max(2, pH), rx: 2, fill: '#1D4ED8' }));
+        const shortDept = d.department.length > 8 ? d.department.slice(0, 7) + '.' : d.department;
+        svg.appendChild(svgEl('text', { x: gx, y: h - 12, 'text-anchor': 'middle', fill: '#475569', 'font-size': '10' }, shortDept));
+      });
+      wrap.appendChild(svg);
+      const leg = createEl('div', { style: 'display:flex; gap:16px; font-size:11px; color:var(--slate); margin-top:4px;' });
+      const l1 = createEl('span', { style: 'display:flex; align-items:center; gap:5px;' });
+      l1.appendChild(createEl('span', { class: 'legend-dot', style: 'background:#B91C1C;' }));
+      l1.appendChild(document.createTextNode('Avg Attrition Risk'));
+      const l2 = createEl('span', { style: 'display:flex; align-items:center; gap:5px;' });
+      l2.appendChild(createEl('span', { class: 'legend-dot', style: 'background:#1D4ED8;' }));
+      l2.appendChild(document.createTextNode('Avg Promotion Readiness'));
+      leg.appendChild(l1);
+      leg.appendChild(l2);
+      wrap.appendChild(leg);
+    }
+
+    async function loadDashboard() {
+      try {
+        const d = await apiFetch('/api/v1/dashboard/summary');
+        document.getElementById('syntheticBanner').style.display = d.is_synthetic_dataset ? 'block' : 'none';
+
+        const kpis = [
+          { label: 'Total Employee Records', val: d.total_employees.toLocaleString(), meta: `Model v${d.model_version}` },
+          { label: 'High Attrition Risk (>50%)', val: d.high_attrition_count.toLocaleString(), meta: `Avg ${(d.avg_attrition_risk * 100).toFixed(1)}%` },
+          { label: 'High Promotion Readiness (>50%)', val: d.high_promotion_count.toLocaleString(), meta: `Avg ${(d.avg_promotion_readiness * 100).toFixed(1)}%` },
+          { label: 'Immediate HR Review', val: d.immediate_review_count.toLocaleString(), meta: `Fairness Audit: ${d.fairness_status}` },
+        ];
+        const kpiGrid = document.getElementById('dashKpis');
+        clearEl(kpiGrid);
+        kpis.forEach((k) => {
+          const card = createEl('div', { class: 'kpi-card' });
+          card.appendChild(createEl('div', { class: 'kpi-label' }, k.label));
+          card.appendChild(createEl('div', { class: 'kpi-value' }, k.val));
+          card.appendChild(createEl('div', { class: 'kpi-meta' }, k.meta));
+          kpiGrid.appendChild(card);
+        });
+
+        renderQuadrantDonut(d.quadrant_counts || {}, d.total_employees);
+        renderDeptGroupedChart(d.department_comparison || []);
+        renderDistBars('attrDistChart', d.attrition_distribution, d.total_employees);
+        renderDistBars('promoDistChart', d.promotion_distribution, d.total_employees);
+
+        const tbody = document.getElementById('deptTableBody');
+        clearEl(tbody);
+        d.department_comparison.forEach((row) => {
+          const tr = createEl('tr');
+          tr.appendChild(createEl('td', {}, row.department));
+          tr.appendChild(createEl('td', { class: 'num' }, row.count.toLocaleString()));
+          tr.appendChild(createEl('td', { class: 'num' }, `${(row.avg_attrition * 100).toFixed(1)}%`));
+          tr.appendChild(createEl('td', { class: 'num' }, `${(row.avg_promotion * 100).toFixed(1)}%`));
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function loadMatrix() {
+      const dept = document.getElementById('matrixDeptFilter').value;
+      const risk = document.getElementById('matrixRiskFilter').value;
+      const params = new URLSearchParams({ department: dept, risk_category: risk });
+      const data = await apiFetch(`/api/v1/matrix?${params}`);
+      state.matrixData = data;
+
+      const order = [
+        'Monitor & Engage',
+        'Urgent Retention & Key Talent',
+        'Core Performer / Low Priority',
+        'Invest & Fast-Track',
+      ];
+      const visual = document.getElementById('matrixVisual');
+      clearEl(visual);
+      const accWrap = document.getElementById('matrixAccessibleTable');
+      clearEl(accWrap);
+
+      const accTable = createEl('table');
+      const thead = createEl('thead');
+      const hr = createEl('tr');
+      ['Quadrant', 'Rule', 'Priority', 'Count'].forEach((h) => hr.appendChild(createEl('th', {}, h)));
+      thead.appendChild(hr);
+      accTable.appendChild(thead);
+      const accBody = createEl('tbody');
+
+      order.forEach((qName) => {
+        const q = data.quadrants[qName] || { count: 0, priority: 'LOW', rule: '', employees: [] };
+        const qColor = QUAD_COLORS[qName] || '#172B4D';
+        const box = createEl('div', { class: `quadrant${state.selectedQuadrant === qName ? ' selected' : ''}`, style: `border-left-color:${qColor};` });
+        const head = createEl('div', { class: 'quadrant-head' });
+        head.appendChild(createEl('span', { class: 'quadrant-title' }, qName));
+        head.appendChild(createEl('span', { class: 'quadrant-count' }, q.count.toLocaleString()));
+        box.appendChild(head);
+        box.appendChild(createEl('div', { class: 'quadrant-rule' }, q.rule));
+        const badgeCls = q.priority === 'CRITICAL' ? 'badge-critical' : q.priority === 'HIGH' ? 'badge-info' : q.priority === 'MEDIUM' ? 'badge-warning' : 'badge-neutral';
+        box.appendChild(createEl('span', { class: `badge ${badgeCls}` }, `Priority: ${q.priority}`));
+        box.addEventListener('click', () => {
+          state.selectedQuadrant = qName;
+          loadMatrix();
+        });
+        visual.appendChild(box);
+
+        const tr = createEl('tr');
+        tr.appendChild(createEl('td', {}, qName));
+        tr.appendChild(createEl('td', {}, q.rule));
+        tr.appendChild(createEl('td', {}, q.priority));
+        tr.appendChild(createEl('td', { class: 'num' }, q.count.toLocaleString()));
+        accBody.appendChild(tr);
+      });
+      accTable.appendChild(accBody);
+      accWrap.appendChild(accTable);
+
+      const sel = data.quadrants[state.selectedQuadrant] || { employees: [] };
+      renderMatrix3D(data);
+      document.getElementById('matrixSelectedTitle').textContent = `${state.selectedQuadrant} (${sel.count || 0} employees)`;
+      const tbody = document.getElementById('matrixEmpBody');
+      clearEl(tbody);
+      if (!sel.employees.length) {
+        const tr = createEl('tr');
+        const td = createEl('td', { colspan: '6', style: 'color:var(--slate); text-align:center;' }, 'No matching employees in this quadrant.');
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+      sel.employees.forEach((emp) => {
+        const tr = createEl('tr');
+        tr.appendChild(createEl('td', {}, emp.employee_id));
+        tr.appendChild(createEl('td', {}, emp.department));
+        tr.appendChild(createEl('td', { class: 'num' }, String(emp.tenure_years)));
+        tr.appendChild(createEl('td', { class: 'num' }, `${(emp.attrition_probability * 100).toFixed(1)}%`));
+        tr.appendChild(createEl('td', { class: 'num' }, `${(emp.promotion_probability * 100).toFixed(1)}%`));
+        const actTd = createEl('td');
+        const btn = createEl('button', { class: 'btn btn-secondary btn-sm', type: 'button' }, 'Assess');
+        btn.addEventListener('click', () => openEmployeeAssessment(emp.employee_id));
+        actTd.appendChild(btn);
+        tr.appendChild(actTd);
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('matrixDeptFilter').addEventListener('change', loadMatrix);
+    document.getElementById('matrixRiskFilter').addEventListener('change', loadMatrix);
+    document.getElementById('toggleMatrixAccessible').addEventListener('click', () => {
+      state.accessibleMatrix = !state.accessibleMatrix;
+      document.getElementById('matrixAccessibleTable').style.display = state.accessibleMatrix ? 'block' : 'none';
+    });
+
+    // Interactive 3D Workforce Landscape (HTML5 Canvas 3D Projection)
+    const cam3d = { yaw: -0.62, pitch: 0.36, zoom: 1.0, autoSpin: true, dragging: false, lx: 0, ly: 0, points: [], projected: [], hoveredId: null, raf: null };
+
+    function renderMatrix3D(matrixData) {
+      const pts = [];
+      Object.entries(matrixData.quadrants || {}).forEach(([qName, qObj]) => {
+        const color = QUAD_COLORS[qName] || '#475569';
+        (qObj.employees || []).forEach((e) => {
+          pts.push({
+            id: e.employee_id,
+            dept: e.department,
+            quadrant: qName,
+            attr: e.attrition_probability,
+            promo: e.promotion_probability,
+            tenure: e.tenure_years,
+            color,
+            // Normalized [-1, 1] 3D coordinates: X=Promotion, Y=Attrition, Z=Tenure
+            x: (e.promotion_probability - 0.5) * 2,
+            y: (e.attrition_probability - 0.5) * 2,
+            z: (Math.min(e.tenure_years, 20) / 20 - 0.5) * 2,
+          });
+        });
+      });
+      cam3d.points = pts;
+      if (!cam3d.raf) animate3D();
+    }
+
+    function project3D(x, y, z, w, h) {
+      const cy = Math.cos(cam3d.yaw), sy = Math.sin(cam3d.yaw);
+      const cp = Math.cos(cam3d.pitch), sp = Math.sin(cam3d.pitch);
+      const rx = x * cy - z * sy;
+      const rz = x * sy + z * cy;
+      const ry = y * cp - rz * sp;
+      const fz = y * sp + rz * cp;
+      const dist = 3.6 / cam3d.zoom;
+      const scale = (Math.min(w, h) * 0.48) / (dist - fz);
+      return { sx: w / 2 + rx * scale, sy: h / 2 - ry * scale, depth: fz, r: Math.max(3.5, Math.min(7.5, scale * 0.032)) };
+    }
+
+    function draw3DFrame() {
+      const canvas = document.getElementById('matrix3dCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width) return;
+      if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+        canvas.width = Math.floor(rect.width);
+        canvas.height = Math.floor(rect.height);
+      }
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw 3D bounding cube edges & 50% threshold crosshair
+      const corners = [
+        [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
+        [-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1],
+      ].map(([x,y,z]) => project3D(x, y, z, w, h));
+      const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1;
+      edges.forEach(([a, b]) => {
+        ctx.beginPath();
+        ctx.moveTo(corners[a].sx, corners[a].sy);
+        ctx.lineTo(corners[b].sx, corners[b].sy);
+        ctx.stroke();
+      });
+
+      // 50% threshold center axes
+      const axX1 = project3D(-1, 0, 0, w, h), axX2 = project3D(1, 0, 0, w, h);
+      const axY1 = project3D(0, -1, 0, w, h), axY2 = project3D(0, 1, 0, w, h);
+      ctx.strokeStyle = '#94A3B8';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(axX1.sx, axX1.sy); ctx.lineTo(axX2.sx, axX2.sy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(axY1.sx, axY1.sy); ctx.lineTo(axY2.sx, axY2.sy); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Axis labels
+      ctx.fillStyle = '#172B4D';
+      ctx.font = '600 11px Inter, sans-serif';
+      ctx.fillText('Promotion +', axX2.sx + 6, axX2.sy);
+      ctx.fillText('Attrition +', axY2.sx - 24, axY2.sy - 8);
+      const axZ2 = project3D(0, -1, 1, w, h);
+      ctx.fillText('Tenure +', axZ2.sx + 6, axZ2.sy);
+
+      // Depth-sort and draw employee spheres
+      const proj = cam3d.points.map((p) => ({ ...p, ...project3D(p.x, p.y, p.z, w, h) }));
+      proj.sort((a, b) => a.depth - b.depth);
+      cam3d.projected = proj;
+
+      proj.forEach((p) => {
+        if (cam3d.hoveredId === p.id) {
+          const pulse = p.r + 4 + Math.sin(performance.now() * 0.008) * 2.5;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, pulse, 0, Math.PI * 2);
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = 0.9;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      });
+    }
+
+    function animate3D() {
+      if (cam3d.autoSpin && !cam3d.dragging) cam3d.yaw += 0.004;
+      draw3DFrame();
+      cam3d.raf = requestAnimationFrame(animate3D);
+    }
+
+    (function bind3DEvents() {
+      const canvas = document.getElementById('matrix3dCanvas');
+      const tip = document.getElementById('matrix3dTooltip');
+      if (!canvas) return;
+      canvas.addEventListener('mousedown', (e) => { cam3d.dragging = true; cam3d.lx = e.clientX; cam3d.ly = e.clientY; });
+      window.addEventListener('mouseup', () => { cam3d.dragging = false; });
+      canvas.addEventListener('mousemove', (e) => {
+        if (cam3d.dragging) {
+          cam3d.yaw += (e.clientX - cam3d.lx) * 0.008;
+          cam3d.pitch = Math.max(-1.2, Math.min(1.2, cam3d.pitch + (e.clientY - cam3d.ly) * 0.008));
+          cam3d.lx = e.clientX;
+          cam3d.ly = e.clientY;
+        }
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        let hit = null;
+        for (let i = cam3d.projected.length - 1; i >= 0; i--) {
+          const p = cam3d.projected[i];
+          if (Math.hypot(mx - p.sx, my - p.sy) <= p.r + 4) { hit = p; break; }
+        }
+        if (hit) {
+          cam3d.hoveredId = hit.id;
+          tip.style.display = 'block';
+          tip.style.left = `${Math.min(rect.width - 190, mx + 12)}px`;
+          tip.style.top = `${Math.max(8, my - 12)}px`;
+          tip.textContent = `${hit.id} (${hit.dept}) | Attr: ${(hit.attr * 100).toFixed(1)}% | Promo: ${(hit.promo * 100).toFixed(1)}% | Tenure: ${hit.tenure}y`;
+          canvas.style.cursor = 'pointer';
+        } else {
+          cam3d.hoveredId = null;
+          tip.style.display = 'none';
+          canvas.style.cursor = cam3d.dragging ? 'grabbing' : 'grab';
+        }
+      });
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        cam3d.zoom = Math.max(0.65, Math.min(2.2, cam3d.zoom - e.deltaY * 0.001));
+      }, { passive: false });
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        for (let i = cam3d.projected.length - 1; i >= 0; i--) {
+          const p = cam3d.projected[i];
+          if (Math.hypot(mx - p.sx, my - p.sy) <= p.r + 4) { openEmployeeAssessment(p.id); break; }
+        }
+      });
+      document.getElementById('toggle3dSpin').addEventListener('click', (e) => {
+        cam3d.autoSpin = !cam3d.autoSpin;
+        e.target.textContent = cam3d.autoSpin ? 'Pause Orbit' : 'Resume Orbit';
+      });
+      document.getElementById('reset3dCam').addEventListener('click', () => {
+        cam3d.yaw = -0.62; cam3d.pitch = 0.36; cam3d.zoom = 1.0;
+      });
+    })();
+
+    async function loadDirectory() {
+      const params = new URLSearchParams({
+        search: document.getElementById('dirSearch').value.trim(),
+        department: document.getElementById('dirDept').value,
+        quadrant: document.getElementById('dirQuad').value,
+        sort_by: document.getElementById('dirSort').value,
+        limit: String(state.dirLimit),
+        offset: String(state.dirOffset),
+      });
+      const data = await apiFetch(`/api/v1/employees?${params}`);
+      state.dirTotal = data.total;
+      const tbody = document.getElementById('dirBody');
+      clearEl(tbody);
+
+      data.records.forEach((r) => {
+        const tr = createEl('tr');
+        tr.appendChild(createEl('td', {}, r.employee_id));
+        tr.appendChild(createEl('td', {}, r.department));
+        tr.appendChild(createEl('td', { class: 'num' }, String(r.tenure_years)));
+        tr.appendChild(createEl('td', { class: 'num' }, `${(r.attrition_probability * 100).toFixed(1)}%`));
+        tr.appendChild(createEl('td', { class: 'num' }, `${(r.promotion_probability * 100).toFixed(1)}%`));
+        tr.appendChild(createEl('td', {}, r.quadrant));
+        tr.appendChild(createEl('td', {}, r.review_status));
+        const td = createEl('td');
+        const btn = createEl('button', { class: 'btn btn-secondary btn-sm', type: 'button' }, 'Details');
+        btn.addEventListener('click', () => openEmployeeAssessment(r.employee_id));
+        td.appendChild(btn);
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      });
+
+      const end = Math.min(state.dirOffset + data.records.length, state.dirTotal);
+      document.getElementById('dirPageInfo').textContent = `Showing ${state.dirTotal ? state.dirOffset + 1 : 0}-${end} of ${state.dirTotal.toLocaleString()} records`;
+      document.getElementById('dirPrevBtn').disabled = state.dirOffset === 0;
+      document.getElementById('dirNextBtn').disabled = end >= state.dirTotal;
+    }
+
+    ['dirSearch', 'dirDept', 'dirQuad', 'dirSort'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', () => { state.dirOffset = 0; loadDirectory(); });
+    });
+    document.getElementById('dirSearch').addEventListener('input', () => { state.dirOffset = 0; loadDirectory(); });
+    document.getElementById('dirPrevBtn').addEventListener('click', () => { state.dirOffset = Math.max(0, state.dirOffset - state.dirLimit); loadDirectory(); });
+    document.getElementById('dirNextBtn').addEventListener('click', () => { state.dirOffset += state.dirLimit; loadDirectory(); });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', async () => {
+      try {
+        const params = new URLSearchParams({
+          department: document.getElementById('dirDept').value,
+          quadrant: document.getElementById('dirQuad').value,
+        });
+        const csvText = await apiFetch(`/api/v1/employees/export?${params}`);
+        const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'talent_risk_export.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    function makeGaugeCard(label, score, color) {
+      const card = createEl('div', { class: 'gauge-card' });
+      card.appendChild(createEl('div', { class: 'gauge-title' }, label));
+      const pct = Math.max(0, Math.min(100, score * 100));
+      const r = 38, halfCirc = Math.PI * r;
+      const svg = svgEl('svg', { width: 110, height: 68, viewBox: '0 0 110 68' });
+      svg.appendChild(svgEl('path', { d: 'M 17 56 A 38 38 0 0 1 93 56', fill: 'none', stroke: '#E2E8F0', 'stroke-width': 10, 'stroke-linecap': 'round' }));
+      svg.appendChild(svgEl('path', {
+        d: 'M 17 56 A 38 38 0 0 1 93 56', fill: 'none', stroke: color, 'stroke-width': 10, 'stroke-linecap': 'round',
+        'stroke-dasharray': `${(pct / 100) * halfCirc} ${halfCirc}`,
+      }));
+      svg.appendChild(svgEl('text', { x: 55, y: 52, 'text-anchor': 'middle', fill: '#172B4D', 'font-size': '15', 'font-weight': '700' }, `${pct.toFixed(1)}%`));
+      card.appendChild(svg);
+      return card;
+    }
+
+    function renderDivergingXai(box, title, items, valKey) {
+      box.appendChild(createEl('h4', { style: 'font-size:13px; color:var(--navy); margin:12px 0 6px;' }, title));
+      if (!items || !items.length) {
+        box.appendChild(createEl('p', { style: 'font-size:12px; color:var(--slate);' }, 'No attributions returned for this prediction.'));
+        return;
+      }
+      const maxAbs = Math.max(0.01, ...items.map((d) => Math.abs(d[valKey])));
+      items.forEach((d) => {
+        const val = d[valKey];
+        const widthPct = Math.min(50, (Math.abs(val) / maxAbs) * 50);
+        const row = createEl('div', { class: 'xai-bar-row' });
+        row.appendChild(createEl('span', { style: 'overflow:hidden; text-overflow:ellipsis; white-space:nowrap;' }, d.feature_name));
+        const track = createEl('div', { class: 'xai-bar-track' });
+        track.appendChild(createEl('div', { class: 'xai-bar-center' }));
+        const fillStyle = val >= 0
+          ? `left:50%; width:${widthPct}%; background:#B91C1C;`
+          : `left:${50 - widthPct}%; width:${widthPct}%; background:#15803D;`;
+        track.appendChild(createEl('div', { class: 'xai-bar-fill', style: fillStyle }));
+        row.appendChild(track);
+        row.appendChild(createEl('strong', { class: 'num', style: 'text-align:right;' }, `${val >= 0 ? '+' : ''}${val}`));
+        box.appendChild(row);
+      });
+    }
+
+    function renderAssessment(score, meta = {}) {
+      const box = document.getElementById('assessContent');
+      clearEl(box);
+      document.getElementById('assessTimestamp').textContent = meta.timestamp ? `Model v${meta.model_version || '2.0.0'} | ${meta.timestamp}` : 'Live Scoring Result';
+
+      const gauges = createEl('div', { class: 'gauge-row' });
+      gauges.appendChild(makeGaugeCard('Attrition Risk', score.attrition_risk_score, score.attrition_risk_score > 0.5 ? '#B91C1C' : '#15803D'));
+      gauges.appendChild(makeGaugeCard('Promotion Readiness', score.promotion_readiness_score, score.promotion_readiness_score > 0.5 ? '#1D4ED8' : '#64748B'));
+      const qCard = createEl('div', { class: 'gauge-card', style: 'display:flex; flex-direction:column; justify-content:center;' });
+      qCard.appendChild(createEl('div', { class: 'gauge-title' }, 'Matrix Classification'));
+      qCard.appendChild(createEl('div', { style: 'font-size:14px; font-weight:700; color:var(--navy); margin:4px 0;' }, score.quadrant));
+      qCard.appendChild(createEl('span', { class: 'badge badge-neutral' }, `Priority: ${score.priority_level}`));
+      gauges.appendChild(qCard);
+      box.appendChild(gauges);
+
+      box.appendChild(createEl('div', { class: 'notice' }, `HR Strategy (${score.priority_level}): ${score.hr_action_recommendation} — Model estimates are decision support only, not certainty.`));
+
+      renderDivergingXai(box, 'Top Attrition Risk Drivers (SHAP)', score.top_attrition_drivers, 'shap_impact');
+      renderDivergingXai(box, 'Top Promotion Readiness Drivers (SHAP)', score.top_promotion_drivers, 'shap_impact');
+      if (meta.lime && meta.lime.length) {
+        renderDivergingXai(box, 'Attrition Local Surrogate (LIME)', meta.lime, 'lime_weight');
+      }
+    }
+
+    async function openEmployeeAssessment(employeeId) {
+      state.selectedEmpId = employeeId;
+      loadView('assessment');
+      const data = await apiFetch(`/api/v1/employees/${encodeURIComponent(employeeId)}`);
+      renderAssessment(data.assessment, { model_version: data.model_version, timestamp: data.assessment_timestamp, lime: data.lime_attrition_drivers });
+      document.getElementById('reviewBox').style.display = hasPerm('review') ? 'block' : 'none';
+      document.getElementById('revStatus').value = data.human_review.review_status || 'PENDING_REVIEW';
+      document.getElementById('revNotes').value = data.human_review.reviewer_notes || '';
+    }
+
+    document.getElementById('saveReviewBtn').addEventListener('click', async () => {
+      if (!state.selectedEmpId) return;
+      try {
+        await apiFetch(`/api/v1/employees/${encodeURIComponent(state.selectedEmpId)}/review`, {
+          method: 'POST',
+          body: JSON.stringify({
+            review_status: document.getElementById('revStatus').value,
+            reviewer_notes: document.getElementById('revNotes').value.trim(),
+          }),
+        });
+        alert('Human review saved.');
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    document.getElementById('scoreForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const payload = {
+          employee_id: document.getElementById('f_emp_id').value.trim(),
+          department: document.getElementById('f_dept').value,
+          gender: 'Female',
+          age: 32,
+          education_level: Number(document.getElementById('f_edu').value),
+          tenure_years: Number(document.getElementById('f_tenure').value),
+          years_since_promotion: Number(document.getElementById('f_promo_yrs').value),
+          num_trainings_last_year: Number(document.getElementById('f_trainings').value),
+          performance_rating: Number(document.getElementById('f_perf').value),
+          kpi_met_above_80: Number(document.getElementById('f_kpi').value),
+          awards_won: Number(document.getElementById('f_awards').value),
+          overtime_status: Number(document.getElementById('f_overtime').value),
+          satisfaction_score: Number(document.getElementById('f_sat').value),
+          monthly_income: Number(document.getElementById('f_income').value),
+          stock_option_level: Number(document.getElementById('f_stock').value),
+        };
+        const res = await apiFetch('/api/v1/predict', { method: 'POST', body: JSON.stringify(payload) });
+        renderAssessment(res);
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    async function loadFairness() {
+      const data = await apiFetch('/api/v1/fairness');
+      const wrap = document.getElementById('fairnessContainer');
+      clearEl(wrap);
+
+      const renderBlock = (title, report) => {
+        const card = createEl('div', { class: 'card' });
+        const head = createEl('div', { class: 'card-header' });
+        head.appendChild(createEl('span', { class: 'card-title' }, title));
+        const passed = report.overall_fairness_passed !== false;
+        head.appendChild(createEl('span', { class: `badge ${passed ? 'badge-success' : 'badge-warning'}` }, passed ? '80% RULE PASSED' : 'WARNING'));
+        card.appendChild(head);
+
+        const table = createEl('table');
+        const thead = createEl('thead');
+        const hr = createEl('tr');
+        ['Attribute', 'Unprivileged (N)', 'Privileged (N)', 'Missing', 'Unpriv Rate', 'Priv Rate', 'DI Ratio', 'Status'].forEach((h) => hr.appendChild(createEl('th', {}, h)));
+        thead.appendChild(hr);
+        table.appendChild(thead);
+        const tbody = createEl('tbody');
+
+        (report.subgroup_audits || []).forEach((a) => {
+          const tr = createEl('tr');
+          tr.appendChild(createEl('td', {}, a.protected_feature || '-'));
+          tr.appendChild(createEl('td', { class: 'num' }, `${a.unprivileged_group || ''} (${a.unprivileged_count ?? 0})`));
+          tr.appendChild(createEl('td', { class: 'num' }, `${a.privileged_group || ''} (${a.privileged_count ?? 0})`));
+          tr.appendChild(createEl('td', { class: 'num' }, String(a.missing_count ?? 0)));
+          tr.appendChild(createEl('td', { class: 'num' }, a.unprivileged_selection_rate !== undefined ? `${(a.unprivileged_selection_rate * 100).toFixed(2)}%` : '-'));
+          tr.appendChild(createEl('td', { class: 'num' }, a.privileged_selection_rate !== undefined ? `${(a.privileged_selection_rate * 100).toFixed(2)}%` : '-'));
+          tr.appendChild(createEl('td', { class: 'num' }, String(a.disparate_impact_ratio ?? '-')));
+          const ok = a.passed_fairness_audit !== false && !a.insufficient_sample_warning;
+          tr.appendChild(createEl('td', {}, a.insufficient_sample_warning ? 'LOW SAMPLE' : (ok ? 'PASS' : 'WARN')));
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        const tw = createEl('div', { class: 'table-wrap' });
+        tw.appendChild(table);
+        card.appendChild(tw);
+        wrap.appendChild(card);
+      };
+
+      renderBlock('Attrition Risk Model — Fairness Audit', data.attrition_fairness || {});
+      renderBlock('Promotion Readiness Model — Fairness Audit', data.promotion_fairness || {});
+    }
+
+    async function loadModels() {
+      const data = await apiFetch('/api/v1/models');
+      const wrap = document.getElementById('modelsContainer');
+      clearEl(wrap);
+      data.models.forEach((m) => {
+        const card = createEl('div', { class: 'card' });
+        const head = createEl('div', { class: 'card-header' });
+        head.appendChild(createEl('span', { class: 'card-title' }, `${m.name} (v${m.version})`));
+        const cls = m.approval_status === 'APPROVED' ? 'badge-success' : m.approval_status === 'STAGING' ? 'badge-warning' : 'badge-critical';
+        head.appendChild(createEl('span', { class: `badge ${cls}` }, m.approval_status));
+        card.appendChild(head);
+
+        const met = m.metrics || {};
+        const cm = met.confusion_matrix || {};
+        const info = createEl('p', { style: 'font-size:12px; color:var(--slate); margin-bottom:12px;' },
+          `Trained: ${m.training_date || 'N/A'} | Feature Pipeline: ${m.feature_version} | Calibrated: ${m.calibrated} | MLflow Run: ${m.mlflow_run_id}`);
+        card.appendChild(info);
+
+        const grid = createEl('div', { class: 'kpi-grid' });
+        [
+          ['ROC-AUC', met.roc_auc],
+          ['PR-AUC', met.pr_auc],
+          ['Precision', met.precision],
+          ['Recall', met.recall],
+          ['F1 Score', met.f1_score],
+          ['Brier Score', met.brier_score],
+        ].forEach(([k, v]) => {
+          const kc = createEl('div', { class: 'kpi-card', style: 'padding:10px 12px;' });
+          kc.appendChild(createEl('div', { class: 'kpi-label' }, k));
+          kc.appendChild(createEl('div', { class: 'kpi-value', style: 'font-size:18px;' }, v !== undefined ? String(v) : 'N/A'));
+          grid.appendChild(kc);
+        });
+        card.appendChild(grid);
+        card.appendChild(createEl('p', { style: 'font-size:12px; color:var(--text-secondary); margin-bottom:10px;' },
+          `Confusion Matrix: TN=${cm.tn ?? '-'}, FP=${cm.fp ?? '-'}, FN=${cm.fn ?? '-'}, TP=${cm.tp ?? '-'}`));
+
+        if (hasPerm('models_approve')) {
+          const btnRow = createEl('div', { style: 'display:flex; gap:8px;' });
+          ['APPROVED', 'STAGING', 'REJECTED'].forEach((st) => {
+            const b = createEl('button', { class: 'btn btn-secondary btn-sm', type: 'button' }, `Set ${st}`);
+            b.addEventListener('click', async () => {
+              try {
+                await apiFetch(`/api/v1/models/${m.key}/approve`, {
+                  method: 'POST',
+                  body: JSON.stringify({ approval_status: st, notes: 'Updated via Model Governance UI' }),
+                });
+                loadModels();
+              } catch (err) { alert(err.message); }
+            });
+            btnRow.appendChild(b);
+          });
+          card.appendChild(btnRow);
+        }
+        wrap.appendChild(card);
+      });
+
+      // MCA524-5 Applied Machine Intelligence Lab (Autoencoder, Deep MLP Benchmark, Q-Learning Policy)
+      try {
+        const intel = await apiFetch('/api/v1/intelligence/overview');
+        const intelCard = createEl('div', { class: 'card' });
+        const iHead = createEl('div', { class: 'card-header' });
+        iHead.appendChild(createEl('span', { class: 'card-title' }, 'Applied Machine Intelligence Benchmarks (Autoencoder, Deep MLP, Q-Learning)'));
+        iHead.appendChild(createEl('span', { class: 'badge badge-info' }, 'MCA524-5'));
+        intelCard.appendChild(iHead);
+
+        const ae = intel.autoencoder;
+        intelCard.appendChild(createEl('p', { style: 'font-size:13px; margin-bottom:10px;' },
+          `Autoencoder (${ae.architecture}) — 95th Percentile MSE: ${ae.threshold_p95_mse} | Out-of-Distribution Profiles Flagged: ${ae.flagged_anomalies_count} / ${ae.total_evaluated}`));
+
+        const mlp = intel.deep_mlp_benchmark.mlp_metrics || {};
+        const xgb = intel.deep_mlp_benchmark.xgboost_metrics || {};
+        intelCard.appendChild(createEl('p', { style: 'font-size:13px; margin-bottom:12px;' },
+          `Deep MLP Benchmark (${intel.deep_mlp_benchmark.architecture}) ROC-AUC: ${mlp.roc_auc}, Brier: ${mlp.brier_score} vs. Calibrated XGBoost ROC-AUC: ${xgb.roc_auc}, Brier: ${xgb.brier_score}`));
+
+        const qTable = createEl('table');
+        const qHead = createEl('thead');
+        const qHr = createEl('tr');
+        ['Workforce State', 'Q-Learning Optimal Action'].forEach((h) => qHr.appendChild(createEl('th', {}, h)));
+        qHead.appendChild(qHr);
+        qTable.appendChild(qHead);
+        const qBody = createEl('tbody');
+        (intel.q_learning_policy || []).forEach((row) => {
+          const tr = createEl('tr');
+          tr.appendChild(createEl('td', {}, row.state));
+          tr.appendChild(createEl('td', {}, row.optimal_action));
+          qBody.appendChild(tr);
+        });
+        qTable.appendChild(qBody);
+        const qWrap = createEl('div', { class: 'table-wrap' });
+        qWrap.appendChild(qTable);
+        intelCard.appendChild(qWrap);
+        wrap.appendChild(intelCard);
+      } catch (_) {}
+    }
+
+    async function loadDataManagement() {
+      const dq = await apiFetch('/api/v1/data/quality');
+      const card = document.getElementById('dataQualityCard');
+      clearEl(card);
+      const head = createEl('div', { class: 'card-header' });
+      head.appendChild(createEl('span', { class: 'card-title' }, 'Data Quality & Provenance Report'));
+      head.appendChild(createEl('span', { class: `badge ${dq.is_synthetic ? 'badge-warning' : 'badge-success'}` }, dq.is_synthetic ? 'SYNTHETIC DATASET' : 'VERIFIED DATASET'));
+      card.appendChild(head);
+      card.appendChild(createEl('p', { style: 'font-size:13px; margin-bottom:10px;' },
+        `Total Records: ${dq.total_records.toLocaleString()} | Schema Valid: ${dq.schema_valid} | Duplicate IDs: ${dq.duplicate_employee_ids}`));
+      card.appendChild(createEl('div', { class: 'notice notice-warning' }, dq.provenance_note));
+
+      const auditEl = document.getElementById('auditLogList');
+      clearEl(auditEl);
+      try {
+        const logs = await apiFetch('/api/v1/audit-logs?limit=25');
+        logs.events.forEach((ev) => {
+          const row = createEl('div', { style: 'padding:6px 0; border-bottom:1px solid var(--border);' });
+          row.textContent = `[${ev.timestamp}] ${ev.event_type} — ${ev.actor} (${ev.role}) -> ${ev.outcome}`;
+          auditEl.appendChild(row);
+        });
+      } catch (err) {
+        auditEl.textContent = err.message;
+      }
+    }
+
+    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById('csvFileInput');
+      const statusEl = document.getElementById('uploadStatus');
+      if (!fileInput.files.length) return;
+      const fd = new FormData();
+      fd.append('file', fileInput.files[0]);
+      try {
+        const res = await apiFetch('/api/v1/data/upload', { method: 'POST', body: fd });
+        statusEl.textContent = `Validated ${res.records} records from ${res.filename} (${res.status}).`;
+        loadDataManagement();
+      } catch (err) {
+        statusEl.textContent = `Upload failed: ${err.message}`;
+      }
+    });
+
+    initSession();
   </script>
 </body>
 </html>

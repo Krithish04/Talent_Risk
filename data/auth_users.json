@@ -1,0 +1,30 @@
+{
+  "superadmin": {
+    "username": "superadmin",
+    "display_name": "System Administrator",
+    "role": "SUPER_ADMIN",
+    "password_hash": "$2b$12$4FQhSAuMpqVMaEAPFC/9r.dO.lPUSruBNNzrJ4GgGDUEG1a/C1D.m",
+    "active": true
+  },
+  "hradmin": {
+    "username": "hradmin",
+    "display_name": "HR Operations Lead",
+    "role": "HR_ADMIN",
+    "password_hash": "$2b$12$OxA5fCI.u.8bVR/N7xT5oOGfIv0x33EyWVZYcfOSUfvHtHnTZM8ce",
+    "active": true
+  },
+  "analyst": {
+    "username": "analyst",
+    "display_name": "People Analytics Specialist",
+    "role": "HR_ANALYST",
+    "password_hash": "$2b$12$Qg5JDv.MGchEi7JVXmEiLe6gz1CQXYWbat6.m5qu3klKvV0ldIiQO",
+    "active": true
+  },
+  "viewer": {
+    "username": "viewer",
+    "display_name": "HR Stakeholder",
+    "role": "HR_VIEWER",
+    "password_hash": "$2b$12$phtLFLqux3mKuHCEBtM6seZek/rMRf899UYWKVhE2I8oNk8R6gcKG",
+    "active": true
+  }
+}

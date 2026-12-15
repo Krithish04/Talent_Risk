@@ -27,8 +27,26 @@ class EmployeeProfileRequest(BaseModel):
 
 
 class BatchEmployeeProfileRequest(BaseModel):
-    """Batch scoring request payload."""
-    employees: List[EmployeeProfileRequest]
+    """Batch scoring request payload (bounded to prevent resource exhaustion)."""
+    employees: List[EmployeeProfileRequest] = Field(..., min_length=1, max_length=100)
+
+
+class LoginRequest(BaseModel):
+    """User authentication request."""
+    username: str = Field(..., min_length=2, max_length=64)
+    password: str = Field(..., min_length=6, max_length=128)
+
+
+class ReviewUpdateRequest(BaseModel):
+    """Human-in-the-loop HR review decision for an employee assessment."""
+    review_status: str = Field(..., pattern="^(PENDING_REVIEW|IN_REVIEW|REVIEWED|DEFERRED)$")
+    reviewer_notes: str = Field(..., min_length=3, max_length=1000)
+
+
+class ModelApprovalRequest(BaseModel):
+    """Authorized administrator approval status update for a trained model."""
+    approval_status: str = Field(..., pattern="^(APPROVED|STAGING|REJECTED)$")
+    notes: Optional[str] = Field(default="", max_length=500)
 
 
 class ShapDriver(BaseModel):

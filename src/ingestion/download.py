@@ -39,7 +39,26 @@ def generate_synthetic_ibm_attrition(num_samples: int = 1470) -> pd.DataFrame:
     genders = ["Male", "Female"]
 
     ages = np.random.randint(18, 61, size=num_samples)
-    attrition_probs = np.where(ages < 30, 0.25, 0.12)
+    overtime_arr = np.random.choice(overtimes, size=num_samples, p=[0.30, 0.70])
+    job_sat = np.random.randint(1, 5, size=num_samples)
+    wlb = np.random.randint(1, 5, size=num_samples)
+    monthly_inc = np.random.randint(2000, 20000, size=num_samples)
+    yrs_at_co = np.random.randint(0, 20, size=num_samples)
+    yrs_since_promo = np.random.randint(0, 15, size=num_samples)
+    stock_opt = np.random.randint(0, 4, size=num_samples)
+
+    # Realistic work-factor attrition signal (independent of protected attributes)
+    logit_attr = (
+        -2.2
+        + 1.6 * (overtime_arr == "Yes")
+        + 1.2 * (job_sat <= 2)
+        + 0.9 * (wlb <= 2)
+        + 0.9 * (monthly_inc < 5500)
+        + 0.8 * (yrs_since_promo >= 5)
+        + 0.6 * (stock_opt == 0)
+        + 0.6 * (yrs_at_co < 3)
+    )
+    attrition_probs = 1.0 / (1.0 + np.exp(-logit_attr))
     attritions = np.random.binomial(1, attrition_probs)
     attrition_str = np.where(attritions == 1, "Yes", "No")
 
@@ -60,24 +79,24 @@ def generate_synthetic_ibm_attrition(num_samples: int = 1470) -> pd.DataFrame:
         "JobInvolvement": np.random.randint(1, 5, size=num_samples),
         "JobLevel": np.random.randint(1, 6, size=num_samples),
         "JobRole": np.random.choice(job_roles, size=num_samples),
-        "JobSatisfaction": np.random.randint(1, 5, size=num_samples),
+        "JobSatisfaction": job_sat,
         "MaritalStatus": np.random.choice(marital_statuses, size=num_samples, p=[0.3, 0.5, 0.2]),
-        "MonthlyIncome": np.random.randint(2000, 20000, size=num_samples),
+        "MonthlyIncome": monthly_inc,
         "MonthlyRate": np.random.randint(2000, 27000, size=num_samples),
         "NumCompaniesWorked": np.random.randint(0, 10, size=num_samples),
         "Over18": "Y",
-        "OverTime": np.random.choice(overtimes, size=num_samples, p=[0.28, 0.72]),
+        "OverTime": overtime_arr,
         "PercentSalaryHike": np.random.randint(11, 26, size=num_samples),
         "PerformanceRating": np.random.choice([3, 4], size=num_samples, p=[0.84, 0.16]),
         "RelationshipSatisfaction": np.random.randint(1, 5, size=num_samples),
         "StandardHours": 80,
-        "StockOptionLevel": np.random.randint(0, 4, size=num_samples),
+        "StockOptionLevel": stock_opt,
         "TotalWorkingYears": np.random.randint(0, 40, size=num_samples),
         "TrainingTimesLastYear": np.random.randint(0, 7, size=num_samples),
-        "WorkLifeBalance": np.random.randint(1, 5, size=num_samples),
-        "YearsAtCompany": np.random.randint(0, 20, size=num_samples),
+        "WorkLifeBalance": wlb,
+        "YearsAtCompany": yrs_at_co,
         "YearsInCurrentRole": np.random.randint(0, 15, size=num_samples),
-        "YearsSinceLastPromotion": np.random.randint(0, 15, size=num_samples),
+        "YearsSinceLastPromotion": yrs_since_promo,
         "YearsWithCurrManager": np.random.randint(0, 15, size=num_samples)
     })
     return df
@@ -94,18 +113,17 @@ def generate_synthetic_hr_promotion(num_samples: int = 54808) -> pd.DataFrame:
     genders = ["m", "f"]
     channels = ["sourcing", "other", "referred"]
 
-    kpi_met = np.random.choice([0, 1], size=num_samples, p=[0.65, 0.35])
-    awards = np.random.choice([0, 1], size=num_samples, p=[0.97, 0.03])
+    kpi_met = np.random.choice([0, 1], size=num_samples, p=[0.60, 0.40])
+    awards = np.random.choice([0, 1], size=num_samples, p=[0.92, 0.08])
     avg_scores = np.random.randint(39, 100, size=num_samples)
-
-    # Base promotion probability influenced by KPIs, awards, and training score
-    promo_score = kpi_met * 0.4 + awards * 0.4 + (avg_scores - 39) / 60.0 * 0.2
-    promo_probs = 1 / (1 + np.exp(-(promo_score - 1.5)))
-    is_promoted = np.random.binomial(1, np.clip(promo_probs * 0.2, 0.01, 0.35))
-
-    # Add some nulls to Education and Previous Year Rating to test validation
     education_choices = np.random.choice(educations + [None], size=num_samples, p=[0.25, 0.65, 0.05, 0.05])
     rating_choices = np.random.choice([1.0, 2.0, 3.0, 4.0, 5.0, None], size=num_samples, p=[0.1, 0.15, 0.4, 0.2, 0.1, 0.05])
+    rating_num = np.array([3.0 if r is None else float(r) for r in rating_choices])
+
+    # Realistic promotion readiness signal driven by KPI, awards, rating, and training score
+    logit_promo = -2.6 + 1.8 * kpi_met + 2.2 * awards + 1.3 * (rating_num >= 4.0) + 1.2 * (avg_scores >= 78)
+    promo_probs = 1.0 / (1.0 + np.exp(-logit_promo))
+    is_promoted = np.random.binomial(1, promo_probs)
 
     df = pd.DataFrame({
         "employee_id": [100000 + i for i in range(num_samples)],
